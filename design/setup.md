@@ -8,7 +8,7 @@
    - Homepage URL: `https://scarypants.github.io/review-roster/`
    - Authorization callback URL: `https://<프로젝트 ID>.supabase.co/auth/v1/callback`
    - 만든 뒤 Client ID와 새 Client secret을 확인한다.
-4. **Supabase 로그인 설정:** Authentication → Sign In / Providers → GitHub 켜기, Client ID·Secret 붙여넣기. Authentication → URL Configuration → Site URL과 Redirect URLs에 `https://scarypants.github.io/review-roster/` 추가(시험용이면 `http://localhost:8080/`도).
+4. **Supabase 로그인 설정:** Authentication → Sign In / Providers → GitHub 켜기, Client ID·Secret 붙여넣기. Authentication → URL Configuration → Site URL은 `https://scarypants.github.io/review-roster/`, Redirect URLs에는 `https://scarypants.github.io/review-roster/**`와 `http://localhost:8080/**`를 넣는다(입력·관리 화면 주소로 돌아오려면 `**`가 필요하다).
 5. **표 만들기:** SQL Editor에서 `supabase/schema.sql` 전체 실행 → `supabase/members.sql` 실행.
    - 확인: `select nickname, is_admin from members;` → 7행, 호영만 `true`.
    - 확인: `select pg_get_functiondef('me'::regproc);` 결과에 `auth.identities`가 있고 `user_metadata`는 없다.
