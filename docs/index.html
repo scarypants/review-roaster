@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>리뷰 당번 표</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <nav><a href="input.html">내 시간 입력</a><a href="admin.html">관리</a></nav>
+    <div class="rail"></div>
+
+    <section class="ticket drop" aria-labelledby="now-title">
+      <h1 id="now-title">지금 리뷰 당번</h1>
+      <p class="now-who" id="now-who">불러오는 중</p>
+      <div class="now-meta" id="now-meta"></div>
+    </section>
+
+    <section class="ticket" aria-labelledby="week-title">
+      <h2 id="week-title">이번 주 표</h2>
+      <p id="week-summary" class="muted"></p>
+      <div class="legend">
+        <span><i style="background:var(--avocado)"></i>2명 이상</span>
+        <span><i style="background:var(--corn)"></i>1명(대기 없음)</span>
+        <span><i style="background:repeating-linear-gradient(135deg,var(--gap) 0 3px,transparent 3px 6px)"></i>공백</span>
+      </div>
+      <div class="table-wrap" id="week-grid"></div>
+      <button type="button" class="plain" id="night" aria-expanded="false">0~8시 펼치기</button>
+      <p class="status" id="slot-detail" aria-live="polite"></p>
+    </section>
+
+    <section class="ticket" aria-labelledby="load-title">
+      <h2 id="load-title">이번 주 1순위로 맡은 시간</h2>
+      <ul class="bars" id="load"></ul>
+      <p id="submitted" class="muted"></p>
+    </section>
+  </main>
+  <script type="module" src="view.js"></script>
+</body>
+</html>

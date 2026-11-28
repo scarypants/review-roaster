@@ -1,0 +1,46 @@
+// 역할: Supabase 연결 하나와 로그인·입력 저장·관리자 수정 호출(브라우저 전용)
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm';
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js';
+
+export const supabase = SUPABASE_URL && SUPABASE_ANON_KEY ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+const ERRORS = {
+  not_member: '명단에 없는 계정이에요. GitHub 아이디를 호영에게 알려 주세요.',
+  closed: '지금은 이 주를 입력할 수 없어요. 월요일 17시에 마감돼요.',
+  not_admin: '관리자만 바꿀 수 있어요.',
+  bad_cell: '잘못된 칸이 섞여 있어요. 새로고침한 뒤 다시 눌러 주세요.',
+};
+export function errorText(e) {
+  const key = Object.keys(ERRORS).find((k) => String(e?.message ?? e).includes(k));
+  return key ? ERRORS[key] : `저장하지 못했어요: ${e?.message ?? e}`;
+}
+
+const must = ({ data, error }) => { if (error) throw error; return data; };
+
+export const session = async () => (await supabase.auth.getSession()).data.session;
+export const signIn = () => supabase.auth.signInWithOAuth({ provider: 'github', options: { redirectTo: location.href.split('#')[0] } });
+export const signOut = () => supabase.auth.signOut();
+
+// {nickname, is_admin} 또는 명단에 없으면 null
+export async function whoami() {
+  const rows = must(await supabase.rpc('whoami'));
+  return rows?.[0] ?? null;
+}
+
+// 칸 번호는 dow*100+hour (예: 월 21시 = 121)
+export async function myCells(week) {
+  return must(await supabase.from('availability').select('dow,hour').eq('week', week)).map((r) => r.dow * 100 + r.hour);
+}
+export async function saveAvailability(week, codes) {
+  must(await supabase.rpc('save_availability', { p_week: week, p_cells: codes }));
+}
+
+export async function activeNicknames() {
+  return must(await supabase.from('members').select('nickname').eq('active', true)).map((r) => r.nickname).sort((a, b) => a.localeCompare(b, 'ko'));
+}
+export async function overridesOf(week) {
+  return must(await supabase.from('overrides').select('dow,hour,primary_nick,backup_nick').eq('week', week));
+}
+export async function setOverride(week, dow, hour, primary, backup) {
+  must(await supabase.rpc('set_override', { p_week: week, p_dow: dow, p_hour: hour, p_primary: primary, p_backup: backup }));
+}

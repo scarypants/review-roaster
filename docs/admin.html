@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>당번 표 관리</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <nav><a href="./">당번 표</a><a href="input.html">내 시간 입력</a></nav>
+    <div class="rail"></div>
+    <section class="ticket" aria-labelledby="title">
+      <h1 id="title">당번 직접 고치기</h1>
+      <p id="intro">불러오는 중</p>
+      <div class="actions" id="auth"></div>
+      <div id="editor" hidden>
+        <p class="muted">칸을 누르면 그 시간의 1순위·대기를 고를 수 있어요. 빨간 테두리는 직접 고친 칸이에요.</p>
+        <div class="table-wrap" id="grid"></div>
+        <button type="button" class="plain" id="night" aria-expanded="false">0~8시 펼치기</button>
+        <form id="pick" hidden>
+          <h2 id="pick-title"></h2>
+          <div class="actions">
+            <label>1순위 <select id="primary"></select></label>
+            <label>대기 <select id="backup"></select></label>
+            <button type="submit" class="primary">이 칸 저장</button>
+            <button type="button" class="plain" id="clear">수정 지우기</button>
+          </div>
+        </form>
+        <h2>직접 고친 칸</h2>
+        <ul id="list"></ul>
+      </div>
+      <p class="status" id="status" aria-live="polite"></p>
+    </section>
+  </main>
+  <script type="module" src="admin.js"></script>
+</body>
+</html>

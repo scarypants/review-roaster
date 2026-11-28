@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>내 리뷰 시간 입력</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <nav><a href="./">당번 표</a><a href="admin.html">관리</a></nav>
+    <div class="rail"></div>
+    <section class="ticket" aria-labelledby="title">
+      <h1 id="title">내 리뷰 가능 시간</h1>
+      <p id="intro">불러오는 중</p>
+      <div class="actions" id="auth"></div>
+      <div id="editor" hidden>
+        <p class="muted">리뷰할 수 있는 시간 칸만 눌러 주세요. 다시 누르면 꺼져요. 아무 칸도 안 누르고 저장하면 "이번 주는 불가"로 저장돼요.</p>
+        <div class="table-wrap" id="grid"></div>
+        <div class="actions">
+          <button type="button" class="plain" id="night" aria-expanded="false">0~8시 펼치기</button>
+          <button type="button" class="plain" id="copy-last">지난주 값 불러오기</button>
+          <button type="button" class="primary" id="save">저장</button>
+        </div>
+      </div>
+      <p class="status" id="status" aria-live="polite"></p>
+    </section>
+  </main>
+  <script type="module" src="input.js"></script>
+</body>
+</html>

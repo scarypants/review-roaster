@@ -1,0 +1,121 @@
+/* 역할: 세 화면 공통 모양. 주방 타일 벽에 빌지(주문표)가 레일에 꽂힌 모습 */
+:root {
+  --wall: #12505a;
+  --wall-line: #0e4249;
+  --paper: #fffcf2;
+  --ink: #1c2321;
+  --muted: #5d6662;
+  --chili: #c8342b;
+  --corn: #f2b33d;
+  --avocado: #5b8c2a;
+  --gap: #d9d4c7;
+  --rail: #b9c2c4;
+  --focus: #f2b33d;
+  font-family: 'IBM Plex Sans KR', system-ui, sans-serif;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --wall: #0b2f35;
+    --wall-line: #082429;
+    --paper: #1f2624;
+    --ink: #eef0ea;
+    --muted: #a3aca7;
+    --gap: #3a413e;
+    --rail: #6c7779;
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  background-color: var(--wall);
+  background-image:
+    linear-gradient(var(--wall-line) 2px, transparent 2px),
+    linear-gradient(90deg, var(--wall-line) 2px, transparent 2px);
+  background-size: 56px 56px;
+  line-height: 1.55;
+}
+
+main { max-width: 64rem; margin: 0 auto; padding: 0 16px 48px; }
+
+/* 레일: 빌지가 걸리는 금속 막대 */
+.rail {
+  height: 14px; margin: 0 -16px 0;
+  background: linear-gradient(var(--rail), #8a9496);
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.25);
+}
+
+.ticket {
+  background: var(--paper);
+  padding: 20px 20px 24px;
+  margin: 0 0 28px;
+  box-shadow: 0 10px 0 -6px rgba(0, 0, 0, 0.18);
+  /* 아래쪽을 뜯은 종이처럼 */
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), 96% 100%, 92% calc(100% - 8px), 88% 100%, 84% calc(100% - 8px), 80% 100%, 76% calc(100% - 8px), 72% 100%, 68% calc(100% - 8px), 64% 100%, 60% calc(100% - 8px), 56% 100%, 52% calc(100% - 8px), 48% 100%, 44% calc(100% - 8px), 40% 100%, 36% calc(100% - 8px), 32% 100%, 28% calc(100% - 8px), 24% 100%, 20% calc(100% - 8px), 16% 100%, 12% calc(100% - 8px), 8% 100%, 4% calc(100% - 8px), 0 100%);
+}
+
+h1, h2 { margin: 0 0 8px; font-weight: 600; font-size: 1.05rem; color: var(--muted); }
+p { margin: 0 0 8px; max-width: 70ch; }
+.muted { color: var(--muted); }
+
+/* 지금 빌지: 이 사이트에서 가장 크게 보이는 것 */
+.now-who {
+  font-family: 'Black Han Sans', 'IBM Plex Sans KR', sans-serif;
+  font-weight: 400;
+  font-size: clamp(3rem, 12vw, 6rem);
+  line-height: 1;
+  margin: 4px 0 12px;
+  color: var(--chili);
+}
+.now-who.empty { color: var(--muted); font-size: clamp(2rem, 8vw, 3.5rem); }
+.now-meta { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.now-meta b { font-weight: 600; }
+
+/* 표 */
+.table-wrap { overflow-x: auto; margin: 8px 0; }
+.grid { border-collapse: separate; border-spacing: 3px; min-width: 34rem; width: 100%; }
+.grid th { font-weight: 600; font-size: 0.85rem; color: var(--muted); text-align: left; padding: 0 4px; }
+.grid thead th { text-align: center; }
+.slot {
+  width: 100%; min-height: 2rem; border: 0; border-radius: 3px;
+  font: inherit; font-size: 0.8rem; color: var(--ink); cursor: pointer;
+  background: var(--gap);
+}
+.slot:focus-visible, button:focus-visible, select:focus-visible, a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.slot.gap { background: repeating-linear-gradient(135deg, var(--gap) 0 4px, transparent 4px 8px); color: var(--muted); }
+.slot.one { background: var(--corn); color: #2b2200; }
+.slot.two { background: var(--avocado); color: #fff; }
+.slot.now { box-shadow: inset 0 0 0 3px var(--chili); }
+.slot.on { background: var(--avocado); color: #fff; }
+.slot.fixed { box-shadow: inset 0 0 0 2px var(--chili); }
+
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 0.85rem; color: var(--muted); }
+.legend i { display: inline-block; width: 0.9em; height: 0.9em; vertical-align: -0.1em; margin-right: 4px; border-radius: 2px; }
+
+/* 별명별 맡은 시간 */
+.bars { list-style: none; padding: 0; margin: 8px 0 0; }
+.bars li { display: grid; grid-template-columns: 6rem 1fr 3rem; gap: 8px; align-items: center; margin: 4px 0; }
+.bars span.bar { height: 0.8rem; background: var(--chili); border-radius: 2px; }
+
+/* 버튼 */
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+button.primary, button.plain, a.plain {
+  font: inherit; font-weight: 600; padding: 8px 14px; border-radius: 4px; cursor: pointer; text-decoration: none;
+}
+button.primary { background: var(--chili); color: #fff; border: 0; }
+button.plain, a.plain { background: transparent; color: var(--ink); border: 2px solid var(--muted); }
+.status { min-height: 1.5em; font-weight: 600; }
+
+nav { display: flex; gap: 16px; padding: 12px 0; }
+nav a { color: var(--paper); }
+@media (prefers-color-scheme: dark) { nav a { color: var(--ink); } }
+
+select { font: inherit; padding: 6px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ticket.drop { animation: drop 0.35s ease-out; transform-origin: top; }
+  @keyframes drop { from { transform: rotate(-2deg) translateY(-12px); opacity: 0; } }
+}
