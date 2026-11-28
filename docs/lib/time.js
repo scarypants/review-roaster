@@ -1,0 +1,41 @@
+// 역할: 한국 시간(KST) 기준 주·입력 기간·시간 칸 계산. 브라우저·Actions 스크립트·테스트가 같이 쓴다
+// shortcut: 한국은 서머타임이 없어 +9 고정, 다른 시간대가 필요하면 Intl로 바꾼다
+const KST_MS = 9 * 3600 * 1000;
+const DAY_MS = 24 * 3600 * 1000;
+
+const kst = (now) => new Date(now.getTime() + KST_MS);
+const ymd = (d) => d.toISOString().slice(0, 10);
+
+export function addDays(day, n) {
+  return ymd(new Date(Date.parse(`${day}T00:00:00Z`) + n * DAY_MS));
+}
+
+export function mondayKst(now) {
+  const k = kst(now);
+  const dow = k.getUTCDay() || 7; // 월=1 ~ 일=7
+  return addDays(ymd(k), 1 - dow);
+}
+
+// 주 W의 마감: W 월요일 17:00 KST = W 08:00 UTC
+const closeAt = (week) => Date.parse(`${week}T08:00:00Z`);
+// 주 W의 시작: W-7일 00:00 KST
+const openAt = (week) => Date.parse(`${addDays(week, -7)}T00:00:00Z`) - KST_MS;
+
+export function inputWeek(now) {
+  const w = mondayKst(now);
+  return now.getTime() < closeAt(w) ? w : addDays(w, 7);
+}
+
+export function publishedWeek(now) {
+  return addDays(inputWeek(now), -7);
+}
+
+export function isOpen(week, now) {
+  const t = now.getTime();
+  return t >= openAt(week) && t < closeAt(week);
+}
+
+export function slotOf(now) {
+  const k = kst(now);
+  return { dow: k.getUTCDay() || 7, hour: k.getUTCHours() };
+}
