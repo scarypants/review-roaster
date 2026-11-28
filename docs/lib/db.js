@@ -6,7 +6,7 @@ export const supabase = SUPABASE_URL && SUPABASE_ANON_KEY ? createClient(SUPABAS
 
 const ERRORS = {
   not_member: '명단에 없는 계정입니다. 관리자에게 GitHub 아이디를 알려 주세요.',
-  closed: '입력 기간이 아닙니다(마감: 월요일 17:00).',
+  closed: '입력 기간이 아닙니다.',
   not_admin: '관리자만 수정할 수 있습니다.',
   bad_cell: '잘못된 칸이 포함돼 있습니다. 새로고침 후 다시 선택하세요.',
 };

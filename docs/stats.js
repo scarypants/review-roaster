@@ -1,6 +1,6 @@
 // 역할: 관리자 통계 화면. 최근 8주 입력을 읽어 제출 현황, 사람별 시간, 시간대별 인원, 주별 추이를 보여 준다
 import { supabase, session, signIn, signOut, whoami, allMembers, availabilitySince, submissionsSince, errorText } from './lib/db.js';
-import { inputWeek, addDays, fmtDay } from './lib/time.js';
+import { inputWeek, addDays, fmtDay, closeLabel } from './lib/time.js';
 import { weekStats } from './lib/stats.js';
 import { renderGrid } from './lib/grid.js';
 
@@ -11,7 +11,7 @@ const kst = (iso) => new Date(iso).toLocaleString('ko-KR', { timeZone: 'Asia/Seo
 const authButton = (text, cls, onClick) => { const b = el('button', text, cls); b.type = 'button'; b.onclick = onClick; return b; };
 
 function drawSubmitted(week, s) {
-  $('sub-week').textContent = `${fmtDay(week)} 주 (마감 ${fmtDay(week)} 17:00)`;
+  $('sub-week').textContent = `${fmtDay(week)} 주 (마감 ${closeLabel(week)})`;
   $('submitted').replaceChildren(...(s.submitted.length
     ? s.submitted.map((x) => el('li', `${x.nick}: ${kst(x.at)} 제출`))
     : [el('li', '아직 제출한 사람이 없습니다.')]));

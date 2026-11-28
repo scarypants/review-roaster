@@ -1,7 +1,7 @@
 // 역할: docs/lib/time.js(한국 시간 주·칸 계산) 테스트
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mondayKst, addDays, inputWeek, publishedWeek, isOpen, slotOf, fmtDay, msUntilClose } from '../docs/lib/time.js';
+import { mondayKst, addDays, inputWeek, publishedWeek, isOpen, slotOf, fmtDay, msUntilClose, closeLabel } from '../docs/lib/time.js';
 
 // 2026-11-30은 월요일
 const at = (iso) => new Date(iso);
@@ -10,17 +10,17 @@ test('mondayKst uses Korean date', () => {
   assert.equal(mondayKst(at('2026-11-29T14:59:00Z')), '2026-11-23'); // 일 23:59 KST
 });
 test('Monday 16:59 vs 17:00 KST boundary', () => {
-  const before = at('2026-11-30T07:59:00Z'), after = at('2026-11-30T08:00:00Z');
-  assert.equal(inputWeek(before), '2026-11-30');
-  assert.equal(publishedWeek(before), '2026-11-23');
-  assert.equal(inputWeek(after), '2026-12-07');
-  assert.equal(publishedWeek(after), '2026-11-30');
+  const before = at('2026-12-07T07:59:00Z'), after = at('2026-12-07T08:00:00Z');
+  assert.equal(inputWeek(before), '2026-12-07');
+  assert.equal(publishedWeek(before), '2026-11-30');
+  assert.equal(inputWeek(after), '2026-12-14');
+  assert.equal(publishedWeek(after), '2026-12-07');
 });
 test('isOpen window', () => {
-  assert.equal(isOpen('2026-11-30', at('2026-11-22T15:00:00Z')), true);  // 11-23 00:00 KST
-  assert.equal(isOpen('2026-11-30', at('2026-11-22T14:59:00Z')), false);
-  assert.equal(isOpen('2026-11-30', at('2026-11-30T07:59:00Z')), true);
-  assert.equal(isOpen('2026-11-30', at('2026-11-30T08:00:00Z')), false);
+  assert.equal(isOpen('2026-12-07', at('2026-11-29T15:00:00Z')), true);  // 11-30 00:00 KST
+  assert.equal(isOpen('2026-12-07', at('2026-11-29T14:59:00Z')), false);
+  assert.equal(isOpen('2026-12-07', at('2026-12-07T07:59:00Z')), true);
+  assert.equal(isOpen('2026-12-07', at('2026-12-07T08:00:00Z')), false);
 });
 test('slotOf', () => {
   assert.deepEqual(slotOf(at('2026-11-29T15:30:00Z')), { dow: 1, hour: 0 });
@@ -30,6 +30,19 @@ test('addDays crosses months', () => assert.equal(addDays('2026-11-30', 7), '202
 test('fmtDay and msUntilClose', () => {
   assert.equal(fmtDay('2026-11-30'), '11월 30일(월)');
   assert.equal(fmtDay('2026-12-06'), '12월 6일(일)');
-  assert.equal(msUntilClose('2026-11-30', at('2026-11-30T07:00:00Z')), 3600 * 1000); // 16:00 KST → 1시간 남음
-  assert.ok(msUntilClose('2026-11-30', at('2026-11-30T08:00:00Z')) <= 0);
+  assert.equal(msUntilClose('2026-12-07', at('2026-12-07T07:00:00Z')), 3600 * 1000); // 16:00 KST → 1시간 남음
+  assert.ok(msUntilClose('2026-12-07', at('2026-12-07T08:00:00Z')) <= 0);
+});
+
+test('11-30 week closes at 18:55 KST (meeting exception)', () => {
+  const before = at('2026-11-30T09:54:00Z'), after = at('2026-11-30T09:55:00Z'); // 18:54 / 18:55 KST
+  assert.equal(isOpen('2026-11-30', at('2026-11-30T08:00:00Z')), true); // 17:00에도 열려 있음
+  assert.equal(isOpen('2026-11-30', before), true);
+  assert.equal(isOpen('2026-11-30', after), false);
+  assert.equal(inputWeek(before), '2026-11-30');
+  assert.equal(publishedWeek(before), '2026-11-23');
+  assert.equal(inputWeek(after), '2026-12-07');
+  assert.equal(publishedWeek(after), '2026-11-30');
+  assert.equal(closeLabel('2026-11-30'), '11월 30일(월) 18:55');
+  assert.equal(closeLabel('2026-12-07'), '12월 7일(월) 17:00');
 });

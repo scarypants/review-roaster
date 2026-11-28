@@ -1,6 +1,6 @@
 // 역할: 입력 화면. GitHub로 로그인한 팀원이 다음 주 리뷰 가능 칸을 누르거나 드래그해서 저장한다
 import { supabase, session, signIn, signOut, whoami, myCells, saveAvailability, errorText } from './lib/db.js';
-import { inputWeek, isOpen, addDays, fmtDay, msUntilClose } from './lib/time.js';
+import { inputWeek, isOpen, addDays, fmtDay, msUntilClose, closeLabel } from './lib/time.js';
 import { renderGrid, enableDrag } from './lib/grid.js';
 
 const $ = (id) => document.getElementById(id);
@@ -43,7 +43,7 @@ function showDeadline() {
     : ms >= day ? `${Math.floor(ms / day)}일 ${Math.floor((ms % day) / hour)}시간 남음`
     : `${Math.floor(ms / hour)}시간 ${Math.ceil((ms % hour) / 60000)}분 남음`;
   const el = $('deadline');
-  el.innerHTML = `<span>마감</span><strong>${fmtDay(week)} 17:00</strong><span class="left">${left}</span>`;
+  el.innerHTML = `<span>마감</span><strong>${closeLabel(week)}</strong><span class="left">${left}</span>`;
   el.classList.toggle('closed', ms <= 0);
   el.hidden = false;
 }
@@ -85,7 +85,7 @@ async function main() {
   $('save').addEventListener('click', async () => {
     try {
       await saveAvailability(week, [...cells].sort((a, b) => a - b));
-      status(`저장했습니다(${cells.size}칸). 월요일 17:00 마감 후 15분 안에 공개 표에 반영됩니다.`);
+      status(`저장했습니다(${cells.size}칸). ${closeLabel(week)} 마감 후 15분 안에 공개 표에 반영됩니다.`);
     } catch (e) { status(errorText(e)); }
   });
 }

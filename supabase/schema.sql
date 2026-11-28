@@ -71,7 +71,9 @@ create or replace function roster_open(p_week date) returns boolean
 language sql stable as $$
   select extract(isodow from p_week) = 1
      and now() >= ((p_week - 7)::timestamp at time zone 'Asia/Seoul')
-     and now() <  ((p_week::timestamp + interval '17 hours') at time zone 'Asia/Seoul')
+     and now() <  ((p_week::timestamp + case p_week
+                      when date '2026-11-30' then interval '18 hours 55 minutes' -- 이번만: 월요일 회의(18~20시) 뒤 18:55 마감
+                      else interval '17 hours' end) at time zone 'Asia/Seoul')
 $$;
 
 -- 읽기 정책 --------------------------------------------------------------

@@ -5,7 +5,7 @@ import { toInput, sameContent } from '../scripts/publish.js';
 
 test('toInput maps ids to nicknames and drops inactive members', () => {
   const input = toInput({
-    now: new Date('2026-11-30T09:00:00Z'),
+    now: new Date('2026-11-30T10:00:00Z'), // 19:00 KST, 11-30 주 마감(18:55) 뒤
     members: [{ id: 1, nickname: '호영', active: true }, { id: 2, nickname: '쿤', active: false }],
     availability: [{ member_id: 1, week: '2026-11-30', dow: 1, hour: 21 }, { member_id: 2, week: '2026-11-30', dow: 1, hour: 21 }],
     submissions: [{ member_id: 1, week: '2026-11-30' }],
