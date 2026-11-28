@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Taco Rush 리뷰 시간 등록 - 통계</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <nav><a class="logo" href="./">Taco Rush 리뷰 시간 등록</a><a href="./">당번 표</a><a href="admin.html">관리</a><span class="auth" id="auth-nav"></span></nav>
+    <div class="rail"></div>
+
+    <section class="ticket" aria-labelledby="title">
+      <h1 id="title">리뷰 가능 시간 통계</h1>
+      <p id="intro">불러오는 중</p>
+      <div class="actions" id="auth"></div>
+      <p class="status" id="status" aria-live="polite"></p>
+    </section>
+
+    <div id="body" hidden>
+      <section class="ticket" aria-labelledby="sub-title">
+        <h2 id="sub-title">제출 현황</h2>
+        <p id="sub-week" class="muted"></p>
+        <ul class="plain-list" id="submitted"></ul>
+        <p id="missing"></p>
+      </section>
+
+      <section class="ticket" aria-labelledby="week-title">
+        <h2 id="week-title">주별 보기</h2>
+        <div class="actions"><label>주 <select id="week"></select></label></div>
+        <p id="week-summary" class="muted"></p>
+        <h2>사람별 가능 시간</h2>
+        <ul class="bars" id="hours"></ul>
+        <h2>시간대별 가능 인원</h2>
+        <div class="table-wrap" id="heat"></div>
+      </section>
+
+      <section class="ticket" aria-labelledby="trend-title">
+        <h2 id="trend-title">최근 8주 추이 (가능 시간, 미제출은 "-")</h2>
+        <div class="table-wrap" id="trend"></div>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="stats.js"></script>
+</body>
+</html>

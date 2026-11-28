@@ -99,7 +99,7 @@ p { margin: 0 0 8px; }
 
 /* 별명별 맡은 시간 */
 .bars { list-style: none; padding: 0; margin: 8px 0 0; }
-.bars li { display: grid; grid-template-columns: 6rem 1fr 3rem; gap: 8px; align-items: center; margin: 4px 0; }
+.bars li { display: grid; grid-template-columns: 6rem 1fr 4.5rem; gap: 8px; align-items: center; margin: 4px 0; white-space: nowrap; }
 .bars li.empty { display: block; }
 .bars span.bar { height: 0.8rem; background: var(--chili); border-radius: 2px; }
 
@@ -142,3 +142,11 @@ select { font: inherit; padding: 6px; }
 nav .auth:empty { display: none; }
 nav .auth button { font: inherit; font-weight: 600; padding: 2px 10px; border-radius: 4px; cursor: pointer; background: transparent; color: var(--paper); border: 2px solid var(--paper); }
 @media (prefers-color-scheme: dark) { nav .auth button { color: var(--ink); border-color: var(--ink); } }
+
+/* 통계 화면 */
+.plain-list { margin: 4px 0 8px; padding-left: 1.2rem; }
+.trend { border-collapse: collapse; width: 100%; font-size: 0.85rem; }
+.trend th, .trend td { padding: 4px 6px; text-align: right; border-bottom: 1px solid var(--gap); white-space: nowrap; }
+.trend th:first-child { text-align: left; }
+.trend thead th { color: var(--muted); font-weight: 600; }
+.trend tbody tr:last-child th, .trend tbody tr:last-child td { font-weight: 600; color: var(--chili); }

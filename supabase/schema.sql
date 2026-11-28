@@ -79,10 +79,11 @@ drop policy if exists members_read on members;
 create policy members_read on members for select to authenticated using (me() is not null);
 
 drop policy if exists availability_read on availability;
-create policy availability_read on availability for select to authenticated using (member_id = me());
+-- 본인 것은 본인이, 모두의 것은 관리자만(통계 화면) 읽는다
+create policy availability_read on availability for select to authenticated using (member_id = me() or am_admin());
 
 drop policy if exists submissions_read on submissions;
-create policy submissions_read on submissions for select to authenticated using (member_id = me());
+create policy submissions_read on submissions for select to authenticated using (member_id = me() or am_admin());
 
 drop policy if exists overrides_read on overrides;
 create policy overrides_read on overrides for select to authenticated using (am_admin());

@@ -38,6 +38,23 @@ export async function saveAvailability(week, codes) {
 export async function activeNicknames() {
   return must(await supabase.from('members').select('nickname').eq('active', true)).map((r) => r.nickname).sort((a, b) => a.localeCompare(b, 'ko'));
 }
+// 통계용(관리자만 RLS로 모두 읽힌다). Supabase는 한 번에 최대 1000행이라 나눠 읽는다
+async function pages(query) {
+  const out = [];
+  for (let from = 0; ; from += 1000) {
+    const rows = must(await query().range(from, from + 999));
+    out.push(...rows);
+    if (rows.length < 1000) return out;
+  }
+}
+export async function allMembers() {
+  return must(await supabase.from('members').select('id,nickname,active'));
+}
+export const availabilitySince = (week) => pages(() => supabase.from('availability')
+  .select('member_id,week,dow,hour').gte('week', week).order('week').order('member_id').order('dow').order('hour'));
+export const submissionsSince = (week) => pages(() => supabase.from('submissions')
+  .select('member_id,week,submitted_at').gte('week', week).order('week').order('member_id'));
+
 export async function overridesOf(week) {
   return must(await supabase.from('overrides').select('dow,hour,primary_nick,backup_nick').eq('week', week));
 }
