@@ -58,7 +58,7 @@ main { max-width: 64rem; margin: 0 auto; padding: 0 16px 48px; }
 }
 
 h1, h2 { margin: 0 0 8px; font-weight: 600; font-size: 1.05rem; color: var(--muted); }
-p { margin: 0 0 8px; max-width: 70ch; }
+p { margin: 0 0 8px; }
 .muted { color: var(--muted); }
 
 /* 지금 빌지: 이 사이트에서 가장 크게 보이는 것 */
@@ -100,6 +100,7 @@ p { margin: 0 0 8px; max-width: 70ch; }
 /* 별명별 맡은 시간 */
 .bars { list-style: none; padding: 0; margin: 8px 0 0; }
 .bars li { display: grid; grid-template-columns: 6rem 1fr 3rem; gap: 8px; align-items: center; margin: 4px 0; }
+.bars li.empty { display: block; }
 .bars span.bar { height: 0.8rem; background: var(--chili); border-radius: 2px; }
 
 /* 버튼 */

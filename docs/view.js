@@ -55,7 +55,7 @@ function drawLoad(data) {
   const max = Math.max(1, ...rows.map(([, h]) => h));
   $('load').innerHTML = rows.length
     ? rows.map(([n, h]) => `<li><span>${n}</span><span class="bar" style="width:${(h / max) * 100}%"></span><span>${h}시간</span></li>`).join('')
-    : '<li>아직 등록한 사람이 없습니다. <a href="input.html">내 시간 입력</a>에서 등록하세요.</li>';
+    : '<li class="empty">아직 등록한 사람이 없습니다. <a href="input.html">내 시간 입력</a>에서 등록하세요.</li>';
   $('submitted').textContent = `다음 주 등록 마감: ${fmtDay(data.input_week)} 17:00. 등록한 사람: ${data.submitted.length ? data.submitted.join(', ') : '아직 없음'}`;
 }
 
