@@ -28,10 +28,10 @@ async function getAll(path) {
   if (!url || !key) throw new Error('SUPABASE_URL 또는 SUPABASE_SERVICE_KEY가 없음(저장소 Actions 비밀값 확인)');
   const rows = [];
   for (let offset = 0; ; offset += 1000) { // Supabase 기본 한 번 최대 1000행
-    const res = await fetch(`${url}/rest/v1/${path}&limit=1000&offset=${offset}`, {
-      headers: { apikey: key, Authorization: `Bearer ${key}` },
-    });
-    if (!res.ok) throw new Error(`${path.split('?')[0]}: HTTP ${res.status}`);
+    // 새 형식 키(sb_secret_…)는 JWT가 아니라 apikey 머리글로만 보낸다. 예전 JWT 키만 Bearer도 붙인다
+    const headers = key.startsWith('sb_') ? { apikey: key } : { apikey: key, Authorization: `Bearer ${key}` };
+    const res = await fetch(`${url}/rest/v1/${path}&limit=1000&offset=${offset}`, { headers });
+    if (!res.ok) throw new Error(`${path.split('?')[0]}: HTTP ${res.status} ${(await res.text()).slice(0, 200)}`);
     const page = await res.json();
     rows.push(...page);
     if (page.length < 1000) return rows;
