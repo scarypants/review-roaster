@@ -1,7 +1,7 @@
 // 역할: docs/lib/time.js(한국 시간 주·칸 계산) 테스트
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mondayKst, addDays, inputWeek, publishedWeek, isOpen, slotOf } from '../docs/lib/time.js';
+import { mondayKst, addDays, inputWeek, publishedWeek, isOpen, slotOf, fmtDay, msUntilClose } from '../docs/lib/time.js';
 
 // 2026-11-30은 월요일
 const at = (iso) => new Date(iso);
@@ -27,3 +27,9 @@ test('slotOf', () => {
   assert.deepEqual(slotOf(at('2026-11-29T14:30:00Z')), { dow: 7, hour: 23 });
 });
 test('addDays crosses months', () => assert.equal(addDays('2026-11-30', 7), '2026-12-07'));
+test('fmtDay and msUntilClose', () => {
+  assert.equal(fmtDay('2026-11-30'), '11월 30일(월)');
+  assert.equal(fmtDay('2026-12-06'), '12월 6일(일)');
+  assert.equal(msUntilClose('2026-11-30', at('2026-11-30T07:00:00Z')), 3600 * 1000); // 16:00 KST → 1시간 남음
+  assert.ok(msUntilClose('2026-11-30', at('2026-11-30T08:00:00Z')) <= 0);
+});

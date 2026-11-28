@@ -1,6 +1,6 @@
 // 역할: 입력 화면. GitHub로 로그인한 팀원이 다음 주 리뷰 가능 칸을 누르거나 드래그해서 저장한다
 import { supabase, session, signIn, signOut, whoami, myCells, saveAvailability, errorText } from './lib/db.js';
-import { inputWeek, isOpen, addDays } from './lib/time.js';
+import { inputWeek, isOpen, addDays, fmtDay, msUntilClose } from './lib/time.js';
 import { renderGrid, enableDrag } from './lib/grid.js';
 
 const $ = (id) => document.getElementById(id);
@@ -35,6 +35,19 @@ function draw() {
   paintAll();
 }
 
+// 마감 시각과 남은 시간. 1분마다 다시 쓴다
+function showDeadline() {
+  const ms = msUntilClose(week, new Date());
+  const day = 86400000, hour = 3600000;
+  const left = ms <= 0 ? '마감됨'
+    : ms >= day ? `${Math.floor(ms / day)}일 ${Math.floor((ms % day) / hour)}시간 남음`
+    : `${Math.floor(ms / hour)}시간 ${Math.ceil((ms % hour) / 60000)}분 남음`;
+  const el = $('deadline');
+  el.innerHTML = `<span>마감</span><strong>${fmtDay(week)} 17:00</strong><span class="left">${left}</span>`;
+  el.classList.toggle('closed', ms <= 0);
+  el.hidden = false;
+}
+
 async function main() {
   if (!supabase) { $('intro').textContent = 'Supabase 설정 전입니다.'; return; }
   const s = await session();
@@ -48,7 +61,9 @@ async function main() {
   const me = await whoami().catch(() => null);
   if (!me) { $('intro').textContent = '명단에 없는 계정입니다. 관리자에게 GitHub 아이디를 알려 주세요.'; return; }
 
-  $('intro').textContent = `${me.nickname}님의 ${week}(월) ~ ${addDays(week, 6)}(일) 리뷰 가능 시간입니다. 마감: ${week} 월요일 17:00`;
+  $('intro').textContent = `${me.nickname}님, ${fmtDay(week)}부터 ${fmtDay(addDays(week, 6))}까지의 리뷰 가능 시간을 등록하세요.`;
+  showDeadline();
+  setInterval(showDeadline, 60 * 1000);
   if (!isOpen(week, new Date())) { status('입력 기간이 아닙니다.'); return; }
 
   for (const c of await myCells(week)) cells.add(c);

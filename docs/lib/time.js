@@ -35,6 +35,15 @@ export function isOpen(week, now) {
   return t >= openAt(week) && t < closeAt(week);
 }
 
+// '2026-11-30' → '11월 30일(월)'
+export function fmtDay(day) {
+  const d = new Date(`${day}T00:00:00Z`);
+  return `${d.getUTCMonth() + 1}월 ${d.getUTCDate()}일(${'일월화수목금토'[d.getUTCDay()]})`;
+}
+
+// 주 W 입력 마감까지 남은 시간(밀리초, 지났으면 0 이하)
+export const msUntilClose = (week, now) => closeAt(week) - now.getTime();
+
 export function slotOf(now) {
   const k = kst(now);
   return { dow: k.getUTCDay() || 7, hour: k.getUTCHours() };

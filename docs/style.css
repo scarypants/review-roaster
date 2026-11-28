@@ -125,3 +125,14 @@ select { font: inherit; padding: 6px; }
 
 /* 입력 화면: 드래그로 칸을 고를 때 화면이 스크롤되거나 글자가 선택되지 않게 */
 .paint .slot { touch-action: none; user-select: none; }
+
+/* 입력 마감: 날짜·시각을 크게, 남은 시간을 옆에 */
+.deadline {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px;
+  margin: 8px 0 12px; padding: 10px 14px; border-left: 6px solid var(--chili);
+  background: color-mix(in srgb, var(--chili) 10%, transparent);
+}
+.deadline strong { font-family: 'Black Han Sans', 'IBM Plex Sans KR', sans-serif; font-weight: 400; font-size: 1.6rem; line-height: 1.1; color: var(--chili); }
+.deadline .left { font-weight: 600; }
+.deadline.closed { border-left-color: var(--muted); }
+.deadline.closed strong { color: var(--muted); }

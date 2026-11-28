@@ -1,5 +1,5 @@
 // 역할: 공개 화면. schedule.json을 읽어 지금 빌지, 주간 표, 맡은 시간을 그린다
-import { slotOf, publishedWeek } from './lib/time.js';
+import { slotOf, publishedWeek, fmtDay } from './lib/time.js';
 import { renderGrid, DAYS } from './lib/grid.js';
 
 const $ = (id) => document.getElementById(id);
@@ -56,7 +56,7 @@ function drawLoad(data) {
   $('load').innerHTML = rows.length
     ? rows.map(([n, h]) => `<li><span>${n}</span><span class="bar" style="width:${(h / max) * 100}%"></span><span>${h}시간</span></li>`).join('')
     : '<li>아직 등록한 사람이 없습니다. <a href="input.html">내 시간 입력</a>에서 등록하세요.</li>';
-  $('submitted').textContent = `다음 주(${data.input_week}) 등록한 사람: ${data.submitted.length ? data.submitted.join(', ') : '아직 없음'}`;
+  $('submitted').textContent = `다음 주 등록 마감: ${fmtDay(data.input_week)} 17:00. 등록한 사람: ${data.submitted.length ? data.submitted.join(', ') : '아직 없음'}`;
 }
 
 async function main() {
