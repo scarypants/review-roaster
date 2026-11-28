@@ -59,7 +59,7 @@ async function main() {
     $('auth').replaceChildren(b); return;
   }
   b.className = 'plain'; b.textContent = '로그아웃'; b.onclick = async () => { await signOut(); location.reload(); };
-  $('auth').replaceChildren(b);
+  $('auth-nav').replaceChildren(b);
 
   const me = await whoami().catch(() => null);
   if (!me?.is_admin) { $('intro').textContent = '관리자만 볼 수 있습니다.'; return; }
@@ -68,7 +68,7 @@ async function main() {
   schedule = await fetch('schedule.json', { cache: 'no-store' }).then((r) => r.json()).catch(() => null);
   if (schedule?.week_start !== week) status('공개 표가 아직 이번 주로 갱신되지 않았습니다. 가능한 사람 목록이 비어 보일 수 있습니다.');
   nicks = await activeNicknames();
-  $('editor').hidden = false;
+  $('editor').hidden = false; $('fixed').hidden = false;
   await reload();
 
   $('pick').addEventListener('submit', (e) => {

@@ -11,7 +11,7 @@
 </head>
 <body>
   <main>
-    <nav><a class="logo" href="./">Taco Rush 리뷰 시간 등록</a><a href="./">당번 표</a><a href="admin.html">관리</a></nav>
+    <nav><a class="logo" href="./">Taco Rush 리뷰 시간 등록</a><a href="./">당번 표</a><a href="admin.html">관리</a><span class="auth" id="auth-nav"></span></nav>
     <div class="rail"></div>
     <section class="ticket" aria-labelledby="title">
       <h1 id="title">내 리뷰 가능 시간</h1>
@@ -20,14 +20,14 @@
       <div class="actions" id="auth"></div>
       <div id="editor" hidden>
         <p class="muted">가능한 시간을 클릭하거나 드래그해서 선택한 뒤 저장하세요. 선택한 칸을 다시 누르거나 드래그하면 해제됩니다. 아무것도 선택하지 않고 저장하면 그 주는 불가로 기록됩니다.</p>
-        <div class="table-wrap paint" id="grid"></div>
         <div class="actions">
+          <button type="button" class="primary" id="save">저장</button>
           <button type="button" class="plain" id="copy-last">지난주 값 불러오기</button>
           <button type="button" class="plain" id="clear-all">모두 지우기</button>
-          <button type="button" class="primary" id="save">저장</button>
         </div>
       </div>
       <p class="status" id="status" aria-live="polite"></p>
+      <div class="table-wrap paint" id="grid"></div>
     </section>
   </main>
   <script type="module" src="input.js"></script>

@@ -11,7 +11,7 @@
 </head>
 <body>
   <main>
-    <nav><a class="logo" href="./">Taco Rush 리뷰 시간 등록</a><a href="./">당번 표</a><a href="input.html">내 시간 입력</a></nav>
+    <nav><a class="logo" href="./">Taco Rush 리뷰 시간 등록</a><a href="./">당번 표</a><a href="input.html">내 시간 입력</a><span class="auth" id="auth-nav"></span></nav>
     <div class="rail"></div>
     <section class="ticket" aria-labelledby="title">
       <h1 id="title">당번 직접 고치기</h1>
@@ -19,7 +19,6 @@
       <div class="actions" id="auth"></div>
       <div id="editor" hidden>
         <p class="muted">칸을 누르면 그 시간의 1순위·대기를 선택할 수 있습니다. 빨간 테두리는 직접 수정한 칸입니다.</p>
-        <div class="table-wrap" id="grid"></div>
         <form id="pick" hidden>
           <h2 id="pick-title"></h2>
           <div class="actions">
@@ -29,10 +28,13 @@
             <button type="button" class="plain" id="clear">수정 지우기</button>
           </div>
         </form>
+      </div>
+      <p class="status" id="status" aria-live="polite"></p>
+      <div class="table-wrap" id="grid"></div>
+      <div id="fixed" hidden>
         <h2>직접 고친 칸</h2>
         <ul id="list"></ul>
       </div>
-      <p class="status" id="status" aria-live="polite"></p>
     </section>
   </main>
   <script type="module" src="admin.js"></script>

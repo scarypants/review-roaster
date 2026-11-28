@@ -56,7 +56,7 @@ async function main() {
     $('auth').replaceChildren(button('GitHub로 로그인', 'primary', () => signIn()));
     return;
   }
-  $('auth').replaceChildren(button('로그아웃', 'plain', async () => { await signOut(); location.reload(); }));
+  $('auth-nav').replaceChildren(button('로그아웃', 'plain', async () => { await signOut(); location.reload(); }));
 
   const me = await whoami().catch(() => null);
   if (!me) { $('intro').textContent = '명단에 없는 계정입니다. 관리자에게 GitHub 아이디를 알려 주세요.'; return; }

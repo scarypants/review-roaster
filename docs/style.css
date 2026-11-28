@@ -137,3 +137,8 @@ select { font: inherit; padding: 6px; }
 .deadline .left { font-weight: 600; }
 .deadline.closed { border-left-color: var(--muted); }
 .deadline.closed strong { color: var(--muted); }
+
+/* 위 메뉴의 로그아웃 버튼 */
+nav .auth:empty { display: none; }
+nav .auth button { font: inherit; font-weight: 600; padding: 2px 10px; border-radius: 4px; cursor: pointer; background: transparent; color: var(--paper); border: 2px solid var(--paper); }
+@media (prefers-color-scheme: dark) { nav .auth button { color: var(--ink); border-color: var(--ink); } }
