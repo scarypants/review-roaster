@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T10:27:52.554Z",
+  "generated_at": "2026-11-28T18:40:26.131Z",
   "week_start": "2026-11-23",
   "input_week": "2026-11-30",
   "timezone": "Asia/Seoul",
@@ -1182,5 +1182,7 @@
     }
   ],
   "load": {},
-  "submitted": []
+  "submitted": [
+    "호영"
+  ]
 }
