@@ -1,11 +1,7 @@
-// 역할: 요일×시간 표 그리기(보기·입력·관리 화면이 같이 씀). 9시부터 다음날 8시까지 한 번에 보인다
+// 역할: 요일×시간 표 그리기(보기·입력·관리 화면이 같이 씀). 요일별 0시~23시가 한 번에 보인다
 export const DAYS = ['월', '화', '수', '목', '금', '토', '일'];
-// 위에서 아래로 9시 … 23시, 0시 … 8시. 0~8시 줄은 그 열 요일 밤에 이어지는 "다음날 새벽"이다
-const ROWS = [...Array.from({ length: 15 }, (_, i) => i + 9), ...Array.from({ length: 9 }, (_, i) => i)];
-// 화면의 (열 요일, 줄 시) → 실제 (요일, 시). 일요일 밤 뒤 새벽은 같은 주 월요일 새벽으로 돌아간다(매주 반복하는 표라서)
-export const actualDow = (col, hour) => (hour >= 9 ? col : (col % 7) + 1);
 
-// cell(dow, hour) → { text, cls, label } (실제 요일·시). onPick(dow, hour, button, event)는 칸을 누를 때
+// cell(dow, hour) → { text, cls, label }. onPick(dow, hour, button, event)는 칸을 누를 때
 export function renderGrid(host, { cell, onPick }) {
   const table = document.createElement('table');
   table.className = 'grid';
@@ -14,14 +10,12 @@ export function renderGrid(host, { cell, onPick }) {
   for (const d of DAYS) { const th = document.createElement('th'); th.scope = 'col'; th.textContent = d; head.appendChild(th); }
 
   const body = table.createTBody();
-  for (const hour of ROWS) {
+  for (let hour = 0; hour < 24; hour++) {
     const row = body.insertRow();
-    if (hour === 0) row.className = 'next-day';
     const th = document.createElement('th'); th.scope = 'row';
-    th.textContent = hour === 0 ? '다음날 0시' : `${hour}시`;
+    th.textContent = `${String(hour).padStart(2, '0')}시`;
     row.appendChild(th);
-    for (let col = 1; col <= 7; col++) {
-      const dow = actualDow(col, hour);
+    for (let dow = 1; dow <= 7; dow++) {
       const { text = '', cls = '', label = '' } = cell(dow, hour);
       const b = document.createElement('button');
       b.type = 'button'; b.className = `slot ${cls}`; b.textContent = text;
