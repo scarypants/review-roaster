@@ -5,14 +5,14 @@ import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js';
 export const supabase = SUPABASE_URL && SUPABASE_ANON_KEY ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
 const ERRORS = {
-  not_member: '명단에 없는 계정이에요. GitHub 아이디를 호영에게 알려 주세요.',
-  closed: '지금은 이 주를 입력할 수 없어요. 월요일 17시에 마감돼요.',
-  not_admin: '관리자만 바꿀 수 있어요.',
-  bad_cell: '잘못된 칸이 섞여 있어요. 새로고침한 뒤 다시 눌러 주세요.',
+  not_member: '명단에 없는 계정입니다. 관리자에게 GitHub 아이디를 알려 주세요.',
+  closed: '입력 기간이 아닙니다(마감: 월요일 17:00).',
+  not_admin: '관리자만 수정할 수 있습니다.',
+  bad_cell: '잘못된 칸이 포함돼 있습니다. 새로고침 후 다시 선택하세요.',
 };
 export function errorText(e) {
   const key = Object.keys(ERRORS).find((k) => String(e?.message ?? e).includes(k));
-  return key ? ERRORS[key] : `저장하지 못했어요: ${e?.message ?? e}`;
+  return key ? ERRORS[key] : `저장하지 못했습니다: ${e?.message ?? e}`;
 }
 
 const must = ({ data, error }) => { if (error) throw error; return data; };

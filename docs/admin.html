@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>당번 표 관리</title>
+  <title>Taco Rush 리뷰 시간 등록 - 관리</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
@@ -11,16 +11,15 @@
 </head>
 <body>
   <main>
-    <nav><a href="./">당번 표</a><a href="input.html">내 시간 입력</a></nav>
+    <nav><a class="logo" href="./">Taco Rush 리뷰 시간 등록</a><a href="./">당번 표</a><a href="input.html">내 시간 입력</a></nav>
     <div class="rail"></div>
     <section class="ticket" aria-labelledby="title">
       <h1 id="title">당번 직접 고치기</h1>
       <p id="intro">불러오는 중</p>
       <div class="actions" id="auth"></div>
       <div id="editor" hidden>
-        <p class="muted">칸을 누르면 그 시간의 1순위·대기를 고를 수 있어요. 빨간 테두리는 직접 고친 칸이에요.</p>
+        <p class="muted">칸을 누르면 그 시간의 1순위·대기를 선택할 수 있습니다. 빨간 테두리는 직접 수정한 칸입니다.</p>
         <div class="table-wrap" id="grid"></div>
-        <button type="button" class="plain" id="night" aria-expanded="false">0~8시 펼치기</button>
         <form id="pick" hidden>
           <h2 id="pick-title"></h2>
           <div class="actions">
