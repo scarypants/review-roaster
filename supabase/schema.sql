@@ -42,6 +42,8 @@ alter table overrides enable row level security;
 revoke all on members, availability, submissions, overrides from anon, authenticated;
 grant select (id, nickname, active, is_admin) on members to authenticated; -- github_login은 숨긴다
 grant select on availability, submissions, overrides to authenticated;
+-- 새 Supabase 프로젝트는 새 표를 service_role에도 자동으로 열어 주지 않는다. 15분 작업(publish.js)이 읽을 수 있게 한다
+grant select on members, availability, submissions, overrides to service_role;
 
 -- 나는 누구인가 ----------------------------------------------------------
 -- user_metadata는 사용자가 바꿀 수 있어서 쓰지 않는다. GitHub 연결 정보(auth.identities)로만 찾는다
