@@ -17,11 +17,11 @@ export function mondayKst(now) {
 }
 
 // 주 W의 마감: 기본은 W 월요일 17:00 KST = W 08:00 UTC
-// 이번만 바꾼 마감(UTC). 11-30 주는 월요일 회의(18~20시)에서 정하고 18:55에 닫는다
-const CLOSE_EXCEPTIONS = { '2026-11-30': '2026-11-30T09:55:00Z' };
+// 이번만 바꾼 마감(UTC). 11-30 주는 월요일 회의(18~20시)에서 정하고 19:30에 닫는다(회의가 늦어져 11-30에 18:55에서 늦춤)
+const CLOSE_EXCEPTIONS = { '2026-11-30': '2026-11-30T10:30:00Z' };
 const closeAt = (week) => Date.parse(CLOSE_EXCEPTIONS[week] ?? `${week}T08:00:00Z`);
 
-// 마감 시각 글자: '11월 30일(월) 18:55'
+// 마감 시각 글자: '11월 30일(월) 19:30'
 export function closeLabel(week) {
   const k = new Date(closeAt(week) + KST_MS);
   const hh = String(k.getUTCHours()).padStart(2, '0'), mm = String(k.getUTCMinutes()).padStart(2, '0');

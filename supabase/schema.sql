@@ -72,7 +72,7 @@ language sql stable as $$
   select extract(isodow from p_week) = 1
      and now() >= ((p_week - 7)::timestamp at time zone 'Asia/Seoul')
      and now() <  ((p_week::timestamp + case p_week
-                      when date '2026-11-30' then interval '18 hours 55 minutes' -- 이번만: 월요일 회의(18~20시) 뒤 18:55 마감
+                      when date '2026-11-30' then interval '19 hours 30 minutes' -- 이번만: 월요일 회의(18~20시) 뒤 19:30 마감
                       else interval '17 hours' end) at time zone 'Asia/Seoul')
 $$;
 

@@ -34,8 +34,8 @@ test('fmtDay and msUntilClose', () => {
   assert.ok(msUntilClose('2026-12-07', at('2026-12-07T08:00:00Z')) <= 0);
 });
 
-test('11-30 week closes at 18:55 KST (meeting exception)', () => {
-  const before = at('2026-11-30T09:54:00Z'), after = at('2026-11-30T09:55:00Z'); // 18:54 / 18:55 KST
+test('11-30 week closes at 19:30 KST (meeting exception)', () => {
+  const before = at('2026-11-30T10:29:00Z'), after = at('2026-11-30T10:30:00Z'); // 19:29 / 19:30 KST
   assert.equal(isOpen('2026-11-30', at('2026-11-30T08:00:00Z')), true); // 17:00에도 열려 있음
   assert.equal(isOpen('2026-11-30', before), true);
   assert.equal(isOpen('2026-11-30', after), false);
@@ -43,6 +43,6 @@ test('11-30 week closes at 18:55 KST (meeting exception)', () => {
   assert.equal(publishedWeek(before), '2026-11-23');
   assert.equal(inputWeek(after), '2026-12-07');
   assert.equal(publishedWeek(after), '2026-11-30');
-  assert.equal(closeLabel('2026-11-30'), '11월 30일(월) 18:55');
+  assert.equal(closeLabel('2026-11-30'), '11월 30일(월) 19:30');
   assert.equal(closeLabel('2026-12-07'), '12월 7일(월) 17:00');
 });
