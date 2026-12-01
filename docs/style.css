@@ -245,3 +245,10 @@ ol#list.candidates li button { margin-left: auto; }
 #grid[data-mode] { margin: 0; padding: 8px; border-radius: 8px; border: 3px solid var(--avocado); background: color-mix(in srgb, var(--avocado) 22%, var(--paper)); }
 #grid[data-mode="meeting"] { border-color: var(--meet); background: color-mix(in srgb, var(--meet) 22%, var(--paper)); }
 #grid[data-mode] .slot:not(.on) { background: var(--paper); }
+
+/* 입력 화면 버튼: 저장은 한 줄 전체, 나머지는 두 칸씩 같은 너비로(회의 탭의 "리뷰 시간에서 가져오기"는 한 줄 전체) */
+.input-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 12px 0 8px; }
+.input-actions button { width: 100%; padding: 8px 10px; font-size: 0.9rem; }
+.input-actions #save, .input-actions #from-review { grid-column: 1 / -1; }
+.input-actions #save { padding: 10px; font-size: 1rem; }
+.input-actions [hidden] { display: none; }

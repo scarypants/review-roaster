@@ -14,11 +14,9 @@ const week = inputWeek(new Date());
 const MODES = {
   review: {
     load: myCells, save: saveAvailability, name: '리뷰',
-    help: '칸을 누르거나 드래그해서 고르고 저장하세요. 다시 누르면 해제됩니다. 아무 칸 없이 저장하면 그 주는 불가, 저장하지 않으면 지난주 시간을 씁니다.',
   },
   meeting: {
     load: myMeetingCells, save: saveMeeting, name: '회의',
-    help: '회의(2시간)에 들어올 수 있는 칸을 고르고 저장하세요. 9~24시에서 같은 날 2시간이 이어져야 후보가 됩니다. 저장하지 않으면 미등록입니다(지난주 시간을 쓰지 않음).',
   },
 };
 let mode = 'review';
@@ -68,15 +66,12 @@ async function switchTo(next, plan) {
   mode = next; dirty = false;
   $('tab-review').setAttribute('aria-pressed', String(mode === 'review'));
   $('tab-meeting').setAttribute('aria-pressed', String(mode === 'meeting'));
-  $('help').textContent = MODES[mode].help;
   $('from-review').hidden = mode !== 'meeting';
-  // 지금 무엇을 고르는지 표 위 띠, 칸 색, 버튼 글자로 한 번 더 알린다
+  // 지금 무엇을 고르는지 표 색과 저장 버튼 글자로 알린다
   const name = MODES[mode].name;
-  $('mode-banner').textContent = `지금 고르는 것: ${name} 가능 시간`;
-  $('mode-banner').dataset.mode = mode;
   $('grid').dataset.mode = mode;
   $('save').textContent = `${name} 시간 저장`;
-  $('copy-last').textContent = `지난주 ${name} 시간 불러오기`;
+  $('copy-last').textContent = '지난주 불러오기';
   const note = $('meeting-note');
   note.hidden = mode !== 'meeting' || !plan;
   if (plan?.status === 'none') note.textContent = '이번 주는 회의가 없습니다. 입력하지 않아도 됩니다.';
