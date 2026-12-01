@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T02:34:10.075Z",
+  "generated_at": "2026-12-01T02:43:00.416Z",
   "week_start": "2026-11-30",
   "input_week": "2026-12-07",
   "timezone": "Asia/Seoul",
@@ -1764,8 +1764,12 @@
   },
   "submitted": [],
   "meeting": {
-    "status": "candidates",
-    "candidates": [],
+    "status": "set",
+    "dow": 1,
+    "start": 18,
+    "end": 20,
+    "attend": [],
+    "missing": [],
     "unregistered": [
       "가브리살",
       "게로링",
