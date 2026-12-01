@@ -164,3 +164,23 @@ nav .auth button { font: inherit; font-weight: 600; padding: 2px 10px; border-ra
 .candidates li { margin: 4px 0; }
 .candidates b { font-weight: 600; }
 .candidates button { margin-left: 8px; }
+
+/* 공개 화면 첫 줄: 왼쪽 지금 리뷰 당번, 오른쪽 이번 주 회의. 좁은 화면이나 회의가 없으면 한 칸 */
+.top-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; align-items: start; }
+.top-row:has(> #meeting[hidden]) { grid-template-columns: 1fr; }
+@media (max-width: 720px) { .top-row { grid-template-columns: 1fr; } }
+.top-row .now-who { font-size: clamp(3rem, 9vw, 5rem); }
+
+/* 위 메뉴 링크를 버튼처럼: 타일 벽 위에서 잘 보이게 종이색 바탕 */
+nav a:not(.logo) {
+  background: var(--paper); color: var(--ink);
+  padding: 4px 12px; border-radius: 6px; font-weight: 600; text-decoration: none;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+}
+nav a:not(.logo):hover { background: var(--corn); color: #2b2200; }
+nav a[hidden] { display: none; }
+nav .auth button, nav .auth button.plain { background: var(--paper); color: var(--ink); border: 0; padding: 4px 12px; border-radius: 6px; box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25); }
+nav .auth button:hover { background: var(--corn); color: #2b2200; }
+@media (prefers-color-scheme: dark) {
+  nav a:not(.logo), nav .auth button, nav .auth button.plain { background: #34403c; color: var(--ink); }
+}

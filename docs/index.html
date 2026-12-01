@@ -14,18 +14,20 @@
     <nav><a class="logo" href="./">Taco Rush 리뷰·회의 시간표</a><a href="input.html">내 시간 입력</a><a class="admin-link" href="admin.html" hidden>관리</a></nav>
     <div class="rail"></div>
 
-    <section class="ticket" aria-labelledby="meeting-title" id="meeting" hidden>
-      <h2 id="meeting-title">이번 주 회의</h2>
-      <p class="meeting-when" id="meeting-when"></p>
-      <ol class="candidates" id="meeting-list" hidden></ol>
-      <p class="muted" id="meeting-meta"></p>
-    </section>
+    <div class="top-row">
+      <section class="ticket drop" aria-labelledby="now-title">
+        <h1 id="now-title">지금 리뷰 당번</h1>
+        <p class="now-who" id="now-who">불러오는 중</p>
+        <div class="now-meta" id="now-meta"></div>
+      </section>
 
-    <section class="ticket drop" aria-labelledby="now-title">
-      <h1 id="now-title">지금 리뷰 당번</h1>
-      <p class="now-who" id="now-who">불러오는 중</p>
-      <div class="now-meta" id="now-meta"></div>
-    </section>
+      <section class="ticket" aria-labelledby="meeting-title" id="meeting" hidden>
+        <h2 id="meeting-title">이번 주 회의</h2>
+        <p class="meeting-when" id="meeting-when"></p>
+        <ol class="candidates" id="meeting-list" hidden></ol>
+        <p class="muted" id="meeting-meta"></p>
+      </section>
+    </div>
 
     <section class="ticket" aria-labelledby="week-title">
       <h2 id="week-title">이번 주 표</h2>
