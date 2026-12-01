@@ -1,10 +1,13 @@
-// 역할: Supabase에서 읽은 입력으로 공개 schedule.json 내용을 만든다(지난주 값 이어 쓰기, 관리자 수정 적용)
+// 역할: Supabase에서 읽은 입력으로 공개 schedule.json 내용을 만든다(지난주 값 이어 쓰기, 관리자 수정 적용, 이번 주 회의)
 import { assignWeek } from './assign.js';
 import { addDays } from './time.js';
+import { meetingOf } from './meeting.js';
 
 const ko = (a, b) => a.localeCompare(b, 'ko');
 
-export function buildSchedule({ now, week, inputWeek, members, cells, submitted, overrides }) {
+// meetingCells·meetingSubmitted는 이번 주(week) 것만, meetingPlan은 이번 주 관리자 결정(없으면 null)
+export function buildSchedule({ now, week, inputWeek, members, cells, submitted, overrides,
+  meetingCells = [], meetingSubmitted = [], meetingPlan = null }) {
   const active = new Set(members);
   const lastWeek = addDays(week, -7);
   const submittedThisWeek = new Set(submitted.filter((s) => s.week === week).map((s) => s.nick));
@@ -37,5 +40,11 @@ export function buildSchedule({ now, week, inputWeek, members, cells, submitted,
     slots,
     load: sortedLoad,
     submitted: [...new Set(submitted.filter((s) => s.week === inputWeek && active.has(s.nick)).map((s) => s.nick))].sort(ko),
+    meeting: meetingOf({
+      members: [...active],
+      submitted: meetingSubmitted.filter((s) => s.week === week).map((s) => s.nick),
+      cells: meetingCells.filter((c) => c.week === week),
+      plan: meetingPlan,
+    }),
   };
 }

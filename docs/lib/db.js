@@ -55,6 +55,28 @@ export const availabilitySince = (week) => pages(() => supabase.from('availabili
 export const submissionsSince = (week) => pages(() => supabase.from('submissions')
   .select('member_id,week,submitted_at').gte('week', week).order('week').order('member_id'));
 
+// 회의 가능 칸(리뷰 칸과 같은 번호), 관리자 회의 결정
+export async function myMeetingCells(week) {
+  return must(await supabase.from('meeting_availability').select('dow,hour').eq('week', week)).map((r) => r.dow * 100 + r.hour);
+}
+export async function saveMeeting(week, codes) {
+  must(await supabase.rpc('save_meeting', { p_week: week, p_cells: codes }));
+}
+export async function meetingPlan(week) {
+  return must(await supabase.from('meeting_plans').select('week,status,dow,start_hour').eq('week', week))[0] ?? null;
+}
+// 관리자만 RLS로 모두 읽힌다(회의 후보 계산용)
+export async function meetingRows(week) {
+  const [cells, subs] = await Promise.all([
+    supabase.from('meeting_availability').select('member_id,dow,hour').eq('week', week).then(must),
+    supabase.from('meeting_submissions').select('member_id').eq('week', week).then(must),
+  ]);
+  return { cells, subs };
+}
+export async function setMeeting(week, status, dow, start) {
+  must(await supabase.rpc('set_meeting', { p_week: week, p_status: status, p_dow: dow, p_start: start }));
+}
+
 export async function overridesOf(week) {
   return must(await supabase.from('overrides').select('dow,hour,primary_nick,backup_nick').eq('week', week));
 }

@@ -6,7 +6,8 @@ import { publishedWeek, inputWeek, addDays } from '../docs/lib/time.js';
 const OUT = new URL('../docs/schedule.json', import.meta.url);
 
 // Supabase 행을 buildSchedule 입력으로 바꾼다(아이디는 별명으로만 남는다)
-export function toInput({ now, members, availability, submissions, overrides }) {
+export function toInput({ now, members, availability, submissions, overrides,
+  meetingAvailability = [], meetingSubmissions = [], meetingPlans = [] }) {
   const nick = new Map(members.filter((m) => m.active).map((m) => [m.id, m.nickname]));
   const named = (rows) => rows.filter((r) => nick.has(r.member_id)).map(({ member_id, ...r }) => ({ ...r, nick: nick.get(member_id) }));
   return {
@@ -17,6 +18,9 @@ export function toInput({ now, members, availability, submissions, overrides }) 
     cells: named(availability),
     submitted: named(submissions),
     overrides: overrides.map((o) => ({ dow: o.dow, hour: o.hour, primary: o.primary_nick, backup: o.backup_nick })),
+    meetingCells: named(meetingAvailability),
+    meetingSubmitted: named(meetingSubmissions),
+    meetingPlan: meetingPlans.find((p) => p.week === publishedWeek(now)) ?? null,
   };
 }
 
@@ -41,13 +45,16 @@ async function getAll(path) {
 async function main() {
   const now = new Date();
   const w = publishedWeek(now), iw = inputWeek(now), last = addDays(w, -7);
-  const [members, availability, submissions, overrides] = await Promise.all([
+  const [members, availability, submissions, overrides, meetingAvailability, meetingSubmissions, meetingPlans] = await Promise.all([
     getAll('members?select=id,nickname,active'),
     getAll(`availability?select=member_id,week,dow,hour&week=in.(${w},${last})`),
     getAll(`submissions?select=member_id,week&week=in.(${w},${iw})`),
     getAll(`overrides?select=dow,hour,primary_nick,backup_nick&week=eq.${w}`),
+    getAll(`meeting_availability?select=member_id,week,dow,hour&week=eq.${w}`),
+    getAll(`meeting_submissions?select=member_id,week&week=eq.${w}`),
+    getAll(`meeting_plans?select=week,status,dow,start_hour&week=eq.${w}`),
   ]);
-  const next = buildSchedule(toInput({ now, members, availability, submissions, overrides }));
+  const next = buildSchedule(toInput({ now, members, availability, submissions, overrides, meetingAvailability, meetingSubmissions, meetingPlans }));
   const prev = await readFile(OUT, 'utf8').then(JSON.parse).catch(() => null);
   if (prev && sameContent(prev, next)) { console.log('unchanged'); return; }
   await writeFile(OUT, JSON.stringify(next, null, 2) + '\n');

@@ -23,3 +23,18 @@ test('sameContent ignores generated_at only', () => {
   assert.equal(sameContent({ generated_at: 'a', x: 1 }, { generated_at: 'b', x: 1 }), true);
   assert.equal(sameContent({ generated_at: 'a', x: 1 }, { generated_at: 'a', x: 2 }), false);
 });
+
+test('toInput passes meeting rows by nickname and this week plan only', () => {
+  const input = toInput({
+    now: new Date('2026-12-14T00:00:00Z'), // 12-14(월) 09:00 KST, 공개 주 12-14
+    members: [{ id: 1, nickname: '호영', active: true }],
+    availability: [], submissions: [], overrides: [],
+    meetingAvailability: [{ member_id: 1, week: '2026-12-14', dow: 3, hour: 20 }],
+    meetingSubmissions: [{ member_id: 1, week: '2026-12-14' }],
+    meetingPlans: [{ week: '2026-12-14', status: 'none', dow: null, start_hour: null }],
+  });
+  assert.equal(input.week, '2026-12-14');
+  assert.deepEqual(input.meetingCells, [{ week: '2026-12-14', dow: 3, hour: 20, nick: '호영' }]);
+  assert.deepEqual(input.meetingSubmitted, [{ week: '2026-12-14', nick: '호영' }]);
+  assert.equal(input.meetingPlan.status, 'none');
+});

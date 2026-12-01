@@ -1,7 +1,7 @@
-// 역할: 입력 화면. GitHub로 로그인한 팀원이 다음 주 리뷰 가능 칸을 누르거나 드래그해서 저장한다
-import { supabase, session, signIn, signOut, whoami, myCells, saveAvailability, errorText } from './lib/db.js';
+// 역할: 입력 화면. GitHub로 로그인한 팀원이 다음 주 리뷰 가능·회의 가능 칸을 탭을 바꿔 누르거나 드래그해서 저장한다
+import { supabase, session, signIn, signOut, whoami, myCells, saveAvailability, myMeetingCells, saveMeeting, meetingPlan, errorText } from './lib/db.js';
 import { inputWeek, isOpen, addDays, fmtDay, msUntilClose, closeLabel } from './lib/time.js';
-import { renderGrid, enableDrag } from './lib/grid.js';
+import { renderGrid, enableDrag, DAYS } from './lib/grid.js';
 
 const $ = (id) => document.getElementById(id);
 const status = (t) => { $('status').textContent = t; };
@@ -11,8 +11,21 @@ const button = (text, cls, onClick) => {
 };
 
 const week = inputWeek(new Date());
+const MODES = {
+  review: {
+    load: myCells, save: saveAvailability, name: '리뷰',
+    help: '리뷰할 수 있는 시간을 클릭하거나 드래그해서 선택한 뒤 저장하세요. 선택한 칸을 다시 누르거나 드래그하면 해제됩니다. 아무것도 선택하지 않고 저장하면 그 주는 불가로 기록됩니다. 이번 주에 저장하지 않으면 지난주 시간을 그대로 씁니다.',
+  },
+  meeting: {
+    load: myMeetingCells, save: saveMeeting, name: '회의',
+    help: '회의(2시간)에 들어올 수 있는 시간을 선택하고 저장하세요. 9~24시 안에서 같은 날 2시간이 이어지는 곳만 후보가 됩니다. 저장하지 않으면 미등록으로 보고 계산에서 빠집니다(지난주 시간을 쓰지 않음).',
+  },
+};
+let mode = 'review';
+let dirty = false;
 const cells = new Set();
 const codeOf = (b) => Number(b.dataset.dow) * 100 + Number(b.dataset.hour);
+const changed = () => { dirty = true; status(''); };
 
 function paint(b) {
   const on = cells.has(codeOf(b));
@@ -29,7 +42,7 @@ function draw() {
       if (e.detail !== 0) return;
       const c = dow * 100 + hour;
       cells.has(c) ? cells.delete(c) : cells.add(c);
-      paint(b); status('');
+      paint(b); changed();
     },
   });
   paintAll();
@@ -48,11 +61,30 @@ function showDeadline() {
   el.hidden = false;
 }
 
+// 탭을 바꾸면 그 종류의 저장된 칸을 다시 읽는다(저장 안 한 선택은 버린다고 먼저 묻는다)
+async function switchTo(next, plan) {
+  if (next === mode && $('grid').childElementCount) return;
+  if (dirty && !confirm('저장하지 않은 선택이 있습니다. 버리고 바꿀까요?')) return;
+  mode = next; dirty = false;
+  $('tab-review').setAttribute('aria-pressed', String(mode === 'review'));
+  $('tab-meeting').setAttribute('aria-pressed', String(mode === 'meeting'));
+  $('help').textContent = MODES[mode].help;
+  $('from-review').hidden = mode !== 'meeting';
+  const note = $('meeting-note');
+  note.hidden = mode !== 'meeting' || !plan;
+  if (plan?.status === 'none') note.textContent = '이번 주는 회의가 없습니다. 입력하지 않아도 됩니다.';
+  if (plan?.status === 'set') note.textContent = `이번 주 회의는 ${DAYS[plan.dow - 1]}요일 ${plan.start_hour}~${plan.start_hour + 2}시로 이미 정해졌습니다.`;
+  cells.clear();
+  for (const c of await MODES[mode].load(week)) cells.add(c);
+  draw();
+  status('');
+}
+
 async function main() {
   if (!supabase) { $('intro').textContent = 'Supabase 설정 전입니다.'; return; }
   const s = await session();
   if (!s) {
-    $('intro').textContent = 'GitHub 계정으로 로그인하면 다음 주 리뷰 가능 시간을 등록할 수 있습니다.';
+    $('intro').textContent = 'GitHub 계정으로 로그인하면 다음 주 리뷰·회의 가능 시간을 등록할 수 있습니다.';
     $('auth').replaceChildren(button('GitHub로 로그인', 'primary', () => signIn()));
     return;
   }
@@ -61,31 +93,39 @@ async function main() {
   const me = await whoami().catch(() => null);
   if (!me) { $('intro').textContent = '명단에 없는 계정입니다. 관리자에게 GitHub 아이디를 알려 주세요.'; return; }
 
-  $('intro').textContent = `${me.nickname}님, ${fmtDay(week)}부터 ${fmtDay(addDays(week, 6))}까지의 리뷰 가능 시간을 등록하세요.`;
+  $('intro').textContent = `${me.nickname}님, ${fmtDay(week)}부터 ${fmtDay(addDays(week, 6))}까지의 리뷰·회의 가능 시간을 등록하세요.`;
   showDeadline();
   setInterval(showDeadline, 60 * 1000);
   if (!isOpen(week, new Date())) { status('입력 기간이 아닙니다.'); return; }
 
-  for (const c of await myCells(week)) cells.add(c);
+  const plan = await meetingPlan(week).catch(() => null);
   $('editor').hidden = false;
-  draw();
+  await switchTo('review', plan);
   enableDrag($('grid'), {
     isOn: (b) => cells.has(codeOf(b)),
-    set: (b, on) => { on ? cells.add(codeOf(b)) : cells.delete(codeOf(b)); paint(b); status(''); },
+    set: (b, on) => { on ? cells.add(codeOf(b)) : cells.delete(codeOf(b)); paint(b); changed(); },
   });
+  $('tab-review').addEventListener('click', () => switchTo('review', plan).catch((e) => status(errorText(e))));
+  $('tab-meeting').addEventListener('click', () => switchTo('meeting', plan).catch((e) => status(errorText(e))));
 
+  const fill = (list, done, empty) => {
+    cells.clear(); for (const c of list) cells.add(c);
+    paintAll(); dirty = true;
+    status(list.length ? `${done} ${list.length}칸을 불러왔습니다. 저장해야 반영됩니다.` : empty);
+  };
   $('copy-last').addEventListener('click', async () => {
-    const last = await myCells(addDays(week, -7));
-    cells.clear(); for (const c of last) cells.add(c);
-    paintAll();
-    status(last.length ? `지난주 ${last.length}칸을 불러왔습니다. 저장해야 반영됩니다.` : '지난주에 등록한 칸이 없습니다.');
+    fill(await MODES[mode].load(addDays(week, -7)), '지난주', `지난주에 등록한 ${MODES[mode].name} 칸이 없습니다.`);
   });
-  $('clear-all').addEventListener('click', () => { cells.clear(); paintAll(); status('모두 지웠습니다. 저장해야 반영됩니다.'); });
+  $('from-review').addEventListener('click', async () => {
+    fill(await myCells(week), '이번 리뷰 시간', '이번 주 리뷰 시간을 아직 저장하지 않았습니다.');
+  });
+  $('clear-all').addEventListener('click', () => { cells.clear(); paintAll(); dirty = true; status('모두 지웠습니다. 저장해야 반영됩니다.'); });
 
   $('save').addEventListener('click', async () => {
     try {
-      await saveAvailability(week, [...cells].sort((a, b) => a - b));
-      status(`저장했습니다(${cells.size}칸). ${closeLabel(week)} 마감 후 15분 안에 공개 표에 반영됩니다.`);
+      await MODES[mode].save(week, [...cells].sort((a, b) => a - b));
+      dirty = false;
+      status(`${MODES[mode].name} 시간을 저장했습니다(${cells.size}칸). ${closeLabel(week)} 마감 후 15분 안에 공개 표에 반영됩니다.`);
     } catch (e) { status(errorText(e)); }
   });
 }

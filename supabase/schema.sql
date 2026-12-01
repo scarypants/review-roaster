@@ -33,17 +33,45 @@ create table if not exists overrides (
   primary key (week, dow, hour)
 );
 
+-- 회의 가능 시간(리뷰 표와 같은 모양, 이어 쓰기 없음: 안 낸 사람은 미등록)
+create table if not exists meeting_availability (
+  member_id bigint not null references members(id) on delete cascade,
+  week date not null,
+  dow smallint not null check (dow between 1 and 7),
+  hour smallint not null check (hour between 0 and 23),
+  primary key (member_id, week, dow, hour)
+);
+
+create table if not exists meeting_submissions (
+  member_id bigint not null references members(id) on delete cascade,
+  week date not null,
+  submitted_at timestamptz not null default now(),
+  primary key (member_id, week)
+);
+
+-- 관리자 결정: 'set'은 확정 시간(시작 시각부터 2시간), 'none'은 그 주 회의 없음. 행이 없으면 후보만 보여 준다
+create table if not exists meeting_plans (
+  week date primary key,
+  status text not null check (status in ('set', 'none')),
+  dow smallint check (dow between 1 and 7),
+  start_hour smallint check (start_hour between 9 and 22),
+  check (status = 'none' or (dow is not null and start_hour is not null))
+);
+
 alter table members enable row level security;
 alter table availability enable row level security;
 alter table submissions enable row level security;
 alter table overrides enable row level security;
+alter table meeting_availability enable row level security;
+alter table meeting_submissions enable row level security;
+alter table meeting_plans enable row level security;
 
 -- 브라우저에서 직접 쓰기는 막고(쓰기는 아래 함수만), 읽기는 정책으로만 연다
-revoke all on members, availability, submissions, overrides from anon, authenticated;
+revoke all on members, availability, submissions, overrides, meeting_availability, meeting_submissions, meeting_plans from anon, authenticated;
 grant select (id, nickname, active, is_admin) on members to authenticated; -- github_login은 숨긴다
-grant select on availability, submissions, overrides to authenticated;
+grant select on availability, submissions, overrides, meeting_availability, meeting_submissions, meeting_plans to authenticated;
 -- 새 Supabase 프로젝트는 새 표를 service_role에도 자동으로 열어 주지 않는다. 15분 작업(publish.js)이 읽을 수 있게 한다
-grant select on members, availability, submissions, overrides to service_role;
+grant select on members, availability, submissions, overrides, meeting_availability, meeting_submissions, meeting_plans to service_role;
 
 -- 나는 누구인가 ----------------------------------------------------------
 -- user_metadata는 사용자가 바꿀 수 있어서 쓰지 않는다. GitHub 연결 정보(auth.identities)로만 찾는다
@@ -66,13 +94,15 @@ language sql stable security definer set search_path = public as $$
   select nickname, is_admin from members where id = me()
 $$;
 
--- 주 W는 W-7일 00:00부터 W 17:00(한국 시간) 전까지 입력할 수 있다
+-- 주 W는 W-7일 00:00부터 입력할 수 있다(한국 시간). 마감은 12-14 주부터 직전 일요일 23:59(= W 00:00 전), 그 전 주는 W 17:00
+-- docs/lib/time.js의 closeAt과 같아야 한다
 create or replace function roster_open(p_week date) returns boolean
 language sql stable as $$
   select extract(isodow from p_week) = 1
      and now() >= ((p_week - 7)::timestamp at time zone 'Asia/Seoul')
-     and now() <  ((p_week::timestamp + case p_week
-                      when date '2026-11-30' then interval '19 hours 30 minutes' -- 이번만: 월요일 회의(18~20시) 뒤 19:30 마감
+     and now() <  ((p_week::timestamp + case
+                      when p_week = date '2026-11-30' then interval '19 hours 30 minutes' -- 이번만: 월요일 회의(18~20시) 뒤 19:30 마감
+                      when p_week >= date '2026-12-14' then interval '0 hours'
                       else interval '17 hours' end) at time zone 'Asia/Seoul')
 $$;
 
@@ -89,6 +119,16 @@ create policy submissions_read on submissions for select to authenticated using 
 
 drop policy if exists overrides_read on overrides;
 create policy overrides_read on overrides for select to authenticated using (am_admin());
+
+drop policy if exists meeting_availability_read on meeting_availability;
+create policy meeting_availability_read on meeting_availability for select to authenticated using (member_id = me() or am_admin());
+
+drop policy if exists meeting_submissions_read on meeting_submissions;
+create policy meeting_submissions_read on meeting_submissions for select to authenticated using (member_id = me() or am_admin());
+
+drop policy if exists meeting_plans_read on meeting_plans;
+-- 팀원은 "이번 주 회의 없음"을 보고 입력을 건너뛸 수 있게 읽는다
+create policy meeting_plans_read on meeting_plans for select to authenticated using (me() is not null);
 
 -- 쓰기 함수 --------------------------------------------------------------
 -- p_cells: dow*100+hour 목록(예: 월 21시 = 121). 그 주의 내 칸을 통째로 바꾼다
@@ -125,7 +165,44 @@ begin
       set primary_nick = excluded.primary_nick, backup_nick = excluded.backup_nick;
 end $$;
 
+-- 회의 가능 칸 저장. save_availability와 같은 규칙(같은 입력 기간)
+create or replace function save_meeting(p_week date, p_cells int[]) returns void
+language plpgsql security definer set search_path = public as $$
+declare v_me bigint := me();
+begin
+  if v_me is null then raise exception 'not_member'; end if;
+  if not roster_open(p_week) then raise exception 'closed'; end if;
+  if exists (select 1 from unnest(coalesce(p_cells, '{}')) c
+             where c / 100 not between 1 and 7 or c % 100 not between 0 and 23) then
+    raise exception 'bad_cell';
+  end if;
+  delete from meeting_availability where member_id = v_me and week = p_week;
+  insert into meeting_availability(member_id, week, dow, hour)
+    select distinct v_me, p_week, (c / 100)::smallint, (c % 100)::smallint
+    from unnest(coalesce(p_cells, '{}')) c;
+  insert into meeting_submissions(member_id, week) values (v_me, p_week)
+    on conflict (member_id, week) do update set submitted_at = now();
+end $$;
+
+-- 관리자 회의 결정. p_status: 'set'(p_dow·p_start 시작 2시간), 'none'(회의 없음), null(결정 지우고 후보로 돌아감)
+create or replace function set_meeting(p_week date, p_status text, p_dow int, p_start int) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if not am_admin() then raise exception 'not_admin'; end if;
+  if extract(isodow from p_week) <> 1 then raise exception 'bad_cell'; end if;
+  if p_status is null then
+    delete from meeting_plans where week = p_week;
+    return;
+  end if;
+  insert into meeting_plans(week, status, dow, start_hour)
+    values (p_week, p_status, case when p_status = 'set' then p_dow end, case when p_status = 'set' then p_start end)
+    on conflict (week) do update
+      set status = excluded.status, dow = excluded.dow, start_hour = excluded.start_hour;
+end $$;
+
 revoke execute on function me(), am_admin(), whoami(), roster_open(date),
-  save_availability(date, int[]), set_override(date, int, int, text, text) from public, anon;
+  save_availability(date, int[]), set_override(date, int, int, text, text),
+  save_meeting(date, int[]), set_meeting(date, text, int, int) from public, anon;
 grant execute on function me(), am_admin(), whoami(), roster_open(date),
-  save_availability(date, int[]), set_override(date, int, int, text, text) to authenticated;
+  save_availability(date, int[]), set_override(date, int, int, text, text),
+  save_meeting(date, int[]), set_meeting(date, text, int, int) to authenticated;

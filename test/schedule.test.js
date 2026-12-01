@@ -54,3 +54,13 @@ test('deterministic', () => {
   const shuffled = { ...input, cells: [...input.cells].reverse(), submitted: [...input.submitted].reverse(), members: ['호영', '쿤'] };
   assert.equal(JSON.stringify(buildSchedule(input)), JSON.stringify(buildSchedule(shuffled)));
 });
+test('meeting uses only this week and leaves non-senders unregistered', () => {
+  const s = buildSchedule({ ...base(),
+    meetingCells: [
+      { nick: '호영', week: '2026-11-30', dow: 2, hour: 20 }, { nick: '호영', week: '2026-11-30', dow: 2, hour: 21 },
+      { nick: '쿤', week: '2026-11-23', dow: 2, hour: 20 }, { nick: '쿤', week: '2026-11-23', dow: 2, hour: 21 }],
+    meetingSubmitted: [{ nick: '호영', week: '2026-11-30' }, { nick: '쿤', week: '2026-11-23' }] });
+  assert.equal(s.meeting.status, 'candidates');
+  assert.deepEqual(s.meeting.unregistered, ['쿤']);
+  assert.deepEqual(s.meeting.candidates[0], { dow: 2, start: 20, end: 22, attend: ['호영'], missing: [] });
+});

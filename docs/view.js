@@ -1,4 +1,4 @@
-// 역할: 공개 화면. schedule.json을 읽어 지금 빌지, 주간 표, 맡은 시간을 그린다
+// 역할: 공개 화면. schedule.json을 읽어 이번 주 회의, 지금 빌지, 주간 표, 맡은 시간을 그린다
 import { slotOf, publishedWeek, closeLabel } from './lib/time.js';
 import { renderGrid, DAYS } from './lib/grid.js';
 
@@ -50,6 +50,30 @@ function drawWeek(data, now) {
   });
 }
 
+// 회의: 관리자가 정했으면 그 시간, 아니면 후보(확정 전), 회의 없음이면 그렇게만
+const hours = (c) => `${DAYS[c.dow - 1]}요일 ${c.start}~${c.end}시`;
+const who = (c, total) => `등록한 ${total}명 중 ${c.attend.length}명${c.missing.length ? ` (못 옴: ${c.missing.join(', ')})` : ''}`;
+function drawMeeting(m) {
+  if (!m) return; // 회의 기능 전에 만든 schedule.json
+  $('meeting').hidden = false;
+  const when = $('meeting-when'), list = $('meeting-list');
+  const unregistered = m.unregistered?.length ? `미등록: ${m.unregistered.join(', ')}` : '';
+  when.classList.toggle('empty', m.status !== 'set');
+  if (m.status === 'none') {
+    when.textContent = '이번 주 회의 없음';
+    $('meeting-meta').textContent = '';
+  } else if (m.status === 'set') {
+    when.textContent = hours(m);
+    $('meeting-meta').textContent = [`참석 가능 ${m.attend.join(', ') || '없음'}`, m.missing.length ? `못 옴 ${m.missing.join(', ')}` : '', unregistered].filter(Boolean).join('. ');
+  } else {
+    when.textContent = m.candidates.length ? '회의 후보 (확정 전)' : '회의 후보 없음';
+    const total = m.candidates[0] ? m.candidates[0].attend.length + m.candidates[0].missing.length : 0;
+    list.innerHTML = m.candidates.map((c) => `<li><b>${hours(c)}</b>: ${who(c, total)}</li>`).join('');
+    list.hidden = !m.candidates.length;
+    $('meeting-meta').textContent = [m.candidates.length ? '관리자가 확정하면 이 자리에 회의 시간이 표시됩니다.' : '회의 시간을 등록한 사람이 없거나 2시간이 맞는 시간이 없습니다.', unregistered].filter(Boolean).join(' ');
+  }
+}
+
 function drawLoad(data) {
   const rows = Object.entries(data.load).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ko'));
   const max = Math.max(1, ...rows.map(([, h]) => h));
@@ -74,6 +98,7 @@ async function main() {
   }
   const gaps = data.slots.filter((s) => s.hour >= 9 && !s.available.length).length;
   $('week-summary').textContent = `${data.week_start} 주. 9~24시 중 공백 ${gaps}시간. 칸을 누르면 가능한 사람이 표시됩니다.`;
+  drawMeeting(data.meeting);
   drawNow(data, now);
   drawWeek(data, now);
   drawLoad(data);

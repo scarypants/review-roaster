@@ -150,3 +150,17 @@ nav .auth button { font: inherit; font-weight: 600; padding: 2px 10px; border-ra
 .trend th:first-child { text-align: left; }
 .trend thead th { color: var(--muted); font-weight: 600; }
 .trend tbody tr:last-child th, .trend tbody tr:last-child td { font-weight: 600; color: var(--chili); }
+
+/* 입력 화면 탭(리뷰 가능 / 회의 가능): 고른 탭은 빌지처럼 칠한다 */
+.tabs { display: flex; gap: 0; margin: 4px 0 8px; border-bottom: 2px solid var(--ink); }
+.tabs button { font: inherit; font-weight: 600; padding: 8px 16px; cursor: pointer; background: transparent; color: var(--muted); border: 2px solid transparent; border-bottom: 0; border-radius: 6px 6px 0 0; margin-bottom: -2px; }
+.tabs button[aria-pressed="true"] { color: var(--ink); background: var(--paper); border-color: var(--ink); }
+.note { padding: 8px 12px; border-left: 6px solid var(--corn); background: color-mix(in srgb, var(--corn) 18%, transparent); font-weight: 600; }
+
+/* 공개 화면 회의: 확정 시간은 크게, 후보는 목록 */
+.meeting-when { font-family: 'Black Han Sans', 'IBM Plex Sans KR', sans-serif; font-size: clamp(1.8rem, 6vw, 2.6rem); line-height: 1.15; margin: 4px 0 8px; }
+.meeting-when.empty { color: var(--muted); }
+.candidates { margin: 4px 0 8px; padding-left: 1.4rem; }
+.candidates li { margin: 4px 0; }
+.candidates b { font-weight: 600; }
+.candidates button { margin-left: 8px; }

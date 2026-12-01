@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Taco Rush 리뷰 시간 등록 - 회의</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <nav><a class="logo" href="./">Taco Rush 리뷰 시간 등록</a><a href="./">당번 표</a><a href="admin.html">관리</a><a href="stats.html">통계</a><span class="auth" id="auth-nav"></span></nav>
+    <div class="rail"></div>
+    <section class="ticket" aria-labelledby="title">
+      <h1 id="title">회의 시간 정하기</h1>
+      <p id="intro">불러오는 중</p>
+      <div class="actions" id="auth"></div>
+      <div id="body" hidden>
+        <div class="actions">
+          <label>주 <select id="week"></select></label>
+        </div>
+        <p class="meeting-when" id="decision"></p>
+        <h2>후보 (9~24시, 같은 날 2시간)</h2>
+        <ol class="candidates" id="list"></ol>
+        <p class="muted" id="unregistered"></p>
+        <h2>직접 정하기</h2>
+        <form class="actions" id="manual">
+          <label>요일 <select id="dow"></select></label>
+          <label>시작 <select id="start"></select></label>
+          <button type="submit" class="primary">이 시간으로 확정</button>
+        </form>
+        <div class="actions">
+          <button type="button" class="plain" id="none">이번 주 회의 없음</button>
+          <button type="button" class="plain" id="reset">결정 지우기(후보로 돌아감)</button>
+        </div>
+      </div>
+      <p class="status" id="status" aria-live="polite"></p>
+    </section>
+  </main>
+  <script type="module" src="meeting.js"></script>
+</body>
+</html>
