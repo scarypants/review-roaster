@@ -11,6 +11,7 @@
   --gap: #d9d4c7;
   --rail: #b9c2c4;
   --focus: #f2b33d;
+  --meet: #2f7d8c; /* 회의 칸 색: 리뷰(아보카도)와 헷갈리지 않게 청록 */
   font-family: 'IBM Plex Sans KR', system-ui, sans-serif;
   color-scheme: light dark;
 }
@@ -152,9 +153,6 @@ nav .auth button { font: inherit; font-weight: 600; padding: 2px 10px; border-ra
 .trend tbody tr:last-child th, .trend tbody tr:last-child td { font-weight: 600; color: var(--chili); }
 
 /* 입력 화면 탭(리뷰 가능 / 회의 가능): 고른 탭은 빌지처럼 칠한다 */
-.tabs { display: flex; gap: 0; margin: 4px 0 8px; border-bottom: 2px solid var(--ink); }
-.tabs button { font: inherit; font-weight: 600; padding: 8px 16px; cursor: pointer; background: transparent; color: var(--muted); border: 2px solid transparent; border-bottom: 0; border-radius: 6px 6px 0 0; margin-bottom: -2px; }
-.tabs button[aria-pressed="true"] { color: var(--ink); background: var(--paper); border-color: var(--ink); }
 .note { padding: 8px 12px; border-left: 6px solid var(--corn); background: color-mix(in srgb, var(--corn) 18%, transparent); font-weight: 600; }
 
 /* 공개 화면 회의: 확정 시간은 크게, 후보는 목록 */
@@ -166,7 +164,7 @@ nav .auth button { font: inherit; font-weight: 600; padding: 2px 10px; border-ra
 .candidates button { margin-left: 8px; }
 
 /* 공개 화면 첫 줄: 왼쪽 지금 리뷰 당번, 오른쪽 이번 주 회의. 좁은 화면이나 회의가 없으면 한 칸 */
-.top-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; align-items: start; }
+.top-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; align-items: stretch; } /* 두 빌지 높이를 같게 */
 .top-row:has(> #meeting[hidden]) { grid-template-columns: 1fr; }
 @media (max-width: 720px) { .top-row { grid-template-columns: 1fr; } }
 .top-row .now-who { font-size: clamp(3rem, 9vw, 5rem); }
@@ -184,3 +182,46 @@ nav .auth button:hover { background: var(--corn); color: #2b2200; }
 @media (prefers-color-scheme: dark) {
   nav a:not(.logo), nav .auth button, nav .auth button.plain { background: #34403c; color: var(--ink); }
 }
+
+/* 입력 화면 탭: 큰 두 칸 버튼. 고른 쪽을 그 종류의 색으로 채운다(리뷰 아보카도, 회의 청록) */
+.tabs-label { margin: 12px 0 4px; font-weight: 600; }
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 12px; }
+.tabs button {
+  font: inherit; text-align: left; cursor: pointer; padding: 12px 14px; border-radius: 8px;
+  background: transparent; color: var(--ink); border: 2px solid var(--muted);
+}
+.tabs button strong { display: block; font-size: 1.1rem; }
+.tabs button small { display: block; color: var(--muted); font-size: 0.85rem; margin-top: 2px; }
+.tabs button:hover { border-color: var(--ink); }
+#tab-review[aria-pressed="true"] { background: var(--avocado); border-color: var(--avocado); color: #fff; }
+#tab-meeting[aria-pressed="true"] { background: var(--meet); border-color: var(--meet); color: #fff; }
+.tabs button[aria-pressed="true"] small { color: rgba(255, 255, 255, 0.85); }
+.tabs button[aria-pressed="true"] strong::before { content: '✓ '; }
+.mode-banner { margin: 0 0 8px; padding: 8px 12px; border-radius: 6px; font-weight: 600; color: #fff; background: var(--avocado); }
+.mode-banner[data-mode="meeting"] { background: var(--meet); }
+.mode-banner:empty { display: none; }
+#grid[data-mode="meeting"] .slot.on { background: var(--meet); }
+@media (max-width: 480px) { .tabs button small { display: none; } }
+
+/* 관리·회의·통계 화면: 고르는 칸(드롭다운)을 크게, 이름표를 위에, 고치는 상자는 노란 띠로 묶는다 */
+.actions { align-items: flex-end; }
+.actions label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; font-size: 0.9rem; color: var(--muted); }
+select {
+  font: inherit; font-size: 1rem; color: var(--ink); background-color: var(--paper);
+  border: 2px solid var(--muted); border-radius: 6px; padding: 8px 12px; min-width: 9rem; min-height: 2.6rem; cursor: pointer;
+}
+select:hover { border-color: var(--ink); }
+#pick, #manual {
+  margin: 12px 0; padding: 12px 16px; border-radius: 6px;
+  border-left: 6px solid var(--corn); background: color-mix(in srgb, var(--corn) 14%, transparent);
+}
+#pick h2 { color: var(--ink); font-size: 1.15rem; }
+#body > h2, #fixed > h2 { margin: 24px 0 8px; color: var(--ink); font-size: 1.1rem; }
+#list:not(.candidates) { padding-left: 1.2rem; }
+ol#list.candidates { list-style: none; padding: 0; }
+ol#list.candidates li {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 6px 0; padding: 10px 12px;
+  border-radius: 6px; background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+ol#list.candidates li button { margin-left: auto; }
+.admin-grid .slot { height: 1.7rem; line-height: 1.7rem; font-size: 0.8rem; }

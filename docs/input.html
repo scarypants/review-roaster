@@ -19,10 +19,12 @@
       <p class="deadline" id="deadline" hidden></p>
       <div class="actions" id="auth"></div>
       <div id="editor" hidden>
+        <p class="tabs-label">무엇을 입력할지 고르세요</p>
         <div class="tabs" role="group" aria-label="입력 종류">
-          <button type="button" id="tab-review" aria-pressed="true">리뷰 가능</button>
-          <button type="button" id="tab-meeting" aria-pressed="false">회의 가능</button>
+          <button type="button" id="tab-review" aria-pressed="true"><strong>리뷰 가능 시간</strong><small>코드 리뷰를 볼 수 있는 시간</small></button>
+          <button type="button" id="tab-meeting" aria-pressed="false"><strong>회의 가능 시간</strong><small>주간 회의(2시간)에 들어올 수 있는 시간</small></button>
         </div>
+        <p class="mode-banner" id="mode-banner"></p>
         <p class="muted" id="help"></p>
         <p class="note" id="meeting-note" hidden></p>
         <div class="actions">

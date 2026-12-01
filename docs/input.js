@@ -70,6 +70,13 @@ async function switchTo(next, plan) {
   $('tab-meeting').setAttribute('aria-pressed', String(mode === 'meeting'));
   $('help').textContent = MODES[mode].help;
   $('from-review').hidden = mode !== 'meeting';
+  // 지금 무엇을 고르는지 표 위 띠, 칸 색, 버튼 글자로 한 번 더 알린다
+  const name = MODES[mode].name;
+  $('mode-banner').textContent = `지금 고르는 것: ${name} 가능 시간`;
+  $('mode-banner').dataset.mode = mode;
+  $('grid').dataset.mode = mode;
+  $('save').textContent = `${name} 시간 저장`;
+  $('copy-last').textContent = `지난주 ${name} 시간 불러오기`;
   const note = $('meeting-note');
   note.hidden = mode !== 'meeting' || !plan;
   if (plan?.status === 'none') note.textContent = '이번 주는 회의가 없습니다. 입력하지 않아도 됩니다.';
