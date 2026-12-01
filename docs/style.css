@@ -225,3 +225,4 @@ ol#list.candidates li {
 }
 ol#list.candidates li button { margin-left: auto; }
 .admin-grid .slot { height: 1.7rem; line-height: 1.7rem; font-size: 0.8rem; }
+#meeting-meta { white-space: pre-line; }

@@ -64,13 +64,14 @@ function drawMeeting(m) {
     $('meeting-meta').textContent = '';
   } else if (m.status === 'set') {
     when.textContent = hours(m);
-    $('meeting-meta').textContent = [`참석 가능 ${m.attend.join(', ') || '없음'}`, m.missing.length ? `못 옴 ${m.missing.join(', ')}` : '', unregistered].filter(Boolean).join('. ');
+    // 미등록은 다음 줄에(#meeting-meta는 white-space: pre-line)
+    $('meeting-meta').textContent = [[`참석 가능 ${m.attend.join(', ') || '없음'}`, m.missing.length ? `못 옴 ${m.missing.join(', ')}` : ''].filter(Boolean).join('. '), unregistered].filter(Boolean).join('\n');
   } else {
     when.textContent = m.candidates.length ? '회의 후보 (확정 전)' : '회의 후보 없음';
     const total = m.candidates[0] ? m.candidates[0].attend.length + m.candidates[0].missing.length : 0;
     list.innerHTML = m.candidates.map((c) => `<li><b>${hours(c)}</b>: ${who(c, total)}</li>`).join('');
     list.hidden = !m.candidates.length;
-    $('meeting-meta').textContent = [m.candidates.length ? '관리자가 확정하면 이 자리에 회의 시간이 표시됩니다.' : '회의 시간을 등록한 사람이 없거나 2시간이 맞는 시간이 없습니다.', unregistered].filter(Boolean).join(' ');
+    $('meeting-meta').textContent = [m.candidates.length ? '관리자가 확정하면 이 자리에 회의 시간이 표시됩니다.' : '회의 시간을 등록한 사람이 없거나 2시간이 맞는 시간이 없습니다.', unregistered].filter(Boolean).join('\n');
   }
 }
 
