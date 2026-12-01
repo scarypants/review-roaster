@@ -27,6 +27,11 @@ export async function whoami() {
   return rows?.[0] ?? null;
 }
 
+// 위 메뉴의 관리·회의·통계 링크는 HTML에서 숨겨 두고 관리자일 때만 보인다(데이터 보호는 RLS가 따로 한다)
+export function showAdminLinks(me) {
+  if (me?.is_admin) document.querySelectorAll('.admin-link').forEach((a) => { a.hidden = false; });
+}
+
 // 칸 번호는 dow*100+hour (예: 월 21시 = 121)
 export async function myCells(week) {
   return must(await supabase.from('availability').select('dow,hour').eq('week', week)).map((r) => r.dow * 100 + r.hour);

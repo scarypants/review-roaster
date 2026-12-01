@@ -1,5 +1,5 @@
 // 역할: 관리자 통계 화면. 최근 8주 입력을 읽어 제출 현황, 사람별 시간, 시간대별 인원, 주별 추이를 보여 준다
-import { supabase, session, signIn, signOut, whoami, allMembers, availabilitySince, submissionsSince, errorText } from './lib/db.js';
+import { showAdminLinks, supabase, session, signIn, signOut, whoami, allMembers, availabilitySince, submissionsSince, errorText } from './lib/db.js';
 import { inputWeek, addDays, fmtDay, closeLabel } from './lib/time.js';
 import { weekStats } from './lib/stats.js';
 import { renderGrid } from './lib/grid.js';
@@ -67,6 +67,7 @@ async function main() {
   $('auth-nav').replaceChildren(authButton('로그아웃', 'plain', async () => { await signOut(); location.reload(); }));
   const me = await whoami().catch(() => null);
   if (!me?.is_admin) { $('intro').textContent = '관리자만 볼 수 있습니다.'; return; }
+  showAdminLinks(me);
 
   const iw = inputWeek(new Date());
   const weeks = Array.from({ length: 8 }, (_, i) => addDays(iw, -7 * (7 - i))); // 오래된 주 → 입력 중인 주

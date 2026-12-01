@@ -1,5 +1,5 @@
 // 역할: 관리자 회의 화면. 주별 회의 후보를 보고 확정하거나, 직접 시간을 넣거나, 회의 없음으로 둔다
-import { supabase, session, signIn, signOut, whoami, allMembers, meetingRows, meetingPlan, setMeeting, errorText } from './lib/db.js';
+import { showAdminLinks, supabase, session, signIn, signOut, whoami, allMembers, meetingRows, meetingPlan, setMeeting, errorText } from './lib/db.js';
 import { publishedWeek, addDays, fmtDay } from './lib/time.js';
 import { meetingOf } from './lib/meeting.js';
 import { DAYS } from './lib/grid.js';
@@ -51,6 +51,7 @@ async function main() {
   $('auth-nav').replaceChildren(authButton('로그아웃', 'plain', async () => { await signOut(); location.reload(); }));
   const me = await whoami().catch(() => null);
   if (!me?.is_admin) { $('intro').textContent = '관리자만 볼 수 있습니다.'; return; }
+  showAdminLinks(me);
 
   members = (await allMembers()).filter((m) => m.active);
   // 공개 중인 주부터 4주: 몇 주 회의를 건너뛸 때 미리 "회의 없음"으로 둘 수 있다

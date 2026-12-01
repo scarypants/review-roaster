@@ -1,5 +1,5 @@
 // 역할: 관리자 화면. 공개 주의 칸별 1순위·대기를 직접 고치거나 고친 것을 지운다
-import { supabase, session, signIn, signOut, whoami, activeNicknames, overridesOf, setOverride, errorText } from './lib/db.js';
+import { showAdminLinks, supabase, session, signIn, signOut, whoami, activeNicknames, overridesOf, setOverride, errorText } from './lib/db.js';
 import { publishedWeek } from './lib/time.js';
 import { renderGrid, DAYS } from './lib/grid.js';
 
@@ -63,6 +63,7 @@ async function main() {
 
   const me = await whoami().catch(() => null);
   if (!me?.is_admin) { $('intro').textContent = '관리자만 볼 수 있습니다.'; return; }
+  showAdminLinks(me);
   $('intro').textContent = `${week} 주(현재 공개 중인 표) 수정`;
 
   schedule = await fetch('schedule.json', { cache: 'no-store' }).then((r) => r.json()).catch(() => null);

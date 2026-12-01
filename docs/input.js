@@ -1,5 +1,5 @@
 // 역할: 입력 화면. GitHub로 로그인한 팀원이 다음 주 리뷰 가능·회의 가능 칸을 탭을 바꿔 누르거나 드래그해서 저장한다
-import { supabase, session, signIn, signOut, whoami, myCells, saveAvailability, myMeetingCells, saveMeeting, meetingPlan, errorText } from './lib/db.js';
+import { showAdminLinks, supabase, session, signIn, signOut, whoami, myCells, saveAvailability, myMeetingCells, saveMeeting, meetingPlan, errorText } from './lib/db.js';
 import { inputWeek, isOpen, addDays, fmtDay, msUntilClose, closeLabel } from './lib/time.js';
 import { renderGrid, enableDrag, DAYS } from './lib/grid.js';
 
@@ -92,6 +92,7 @@ async function main() {
 
   const me = await whoami().catch(() => null);
   if (!me) { $('intro').textContent = '명단에 없는 계정입니다. 관리자에게 GitHub 아이디를 알려 주세요.'; return; }
+  showAdminLinks(me);
 
   $('intro').textContent = `${me.nickname}님, ${fmtDay(week)}부터 ${fmtDay(addDays(week, 6))}까지의 리뷰·회의 가능 시간을 등록하세요.`;
   showDeadline();

@@ -104,3 +104,8 @@ async function main() {
   drawLoad(data);
 }
 main();
+
+// 관리자로 로그인해 있으면 관리 링크를 보인다. 로그인 도구를 못 불러와도 공개 표는 그대로 보인다
+import('./lib/db.js').then(async ({ supabase, session, whoami, showAdminLinks }) => {
+  if (supabase && (await session())) showAdminLinks(await whoami().catch(() => null));
+}).catch(() => {});
