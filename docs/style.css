@@ -68,7 +68,7 @@ p { margin: 0 0 8px; }
   font-size: clamp(3rem, 12vw, 6rem);
   line-height: 1;
   margin: 4px 0 12px;
-  color: var(--chili);
+  color: var(--avocado);
 }
 .now-who.empty { color: var(--muted); font-size: clamp(2rem, 8vw, 3.5rem); }
 .now-meta { display: flex; flex-wrap: wrap; gap: 4px 24px; }
