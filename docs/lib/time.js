@@ -16,8 +16,8 @@ export function mondayKst(now) {
   return addDays(ymd(k), 1 - dow);
 }
 
-// 주 W의 마감: 12-14 주부터는 W 월요일 00:00 KST(= 직전 일요일 밤 자정, 그 순간부터 닫힘), 그 전 주는 W 월요일 17:00 KST
-const SUNDAY_CLOSE_FROM = '2026-12-14';
+// 주 W의 마감: 12-07 주부터는 W 월요일 00:00 KST(= 직전 일요일 밤 자정, 그 순간부터 닫힘), 그 전 주는 W 월요일 17:00 KST
+const SUNDAY_CLOSE_FROM = '2026-12-07';
 // 이번만 바꾼 마감(UTC). 11-30 주는 월요일 회의(18~20시)에서 정하고 19:30에 닫는다(회의가 늦어져 11-30에 18:55에서 늦춤)
 const CLOSE_EXCEPTIONS = { '2026-11-30': '2026-11-30T10:30:00Z' };
 function closeAt(week) {
@@ -26,7 +26,7 @@ function closeAt(week) {
   return Date.parse(`${week}T08:00:00Z`);
 }
 
-// 마감 시각 글자: '11월 30일(월) 19:30', 12-14 주부터는 '12월 14일(월) 00:00'
+// 마감 시각 글자: '11월 30일(월) 19:30', 12-07 주부터는 '12월 7일(월) 00:00'
 export function closeLabel(week) {
   if (!CLOSE_EXCEPTIONS[week] && week >= SUNDAY_CLOSE_FROM) return `${fmtDay(week)} 00:00`;
   const k = new Date(closeAt(week) + KST_MS);
