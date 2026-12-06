@@ -82,6 +82,13 @@ export async function setMeeting(week, status, dow, start) {
   must(await supabase.rpc('set_meeting', { p_week: week, p_status: status, p_dow: dow, p_start: start }));
 }
 
+// 관리자가 누르면 공개 표 계산(GitHub Actions publish)을 바로 시작한다. 서버 쪽 함수가 관리자인지 확인한다
+export async function publishNow() {
+  const { data, error } = await supabase.functions.invoke('publish-now');
+  if (error) throw error;
+  return data;
+}
+
 export async function overridesOf(week) {
   return must(await supabase.from('overrides').select('dow,hour,primary_nick,backup_nick').eq('week', week));
 }

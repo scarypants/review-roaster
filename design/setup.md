@@ -16,3 +16,17 @@
    - Project URL과 `anon` 공개 키 → Claude에게 알려 줘도 된다(공개용). `docs/lib/db.js`에 들어간다.
    - `service_role` 키 → **알려 주지 말 것.** GitHub 저장소 Settings → Secrets and variables → Actions에 `SUPABASE_SERVICE_KEY`로 직접 넣는다. `SUPABASE_URL`도 같은 곳에 넣는다.
 7. **Pages:** 저장소 Settings → Pages → Deploy from a branch → `main` / `/docs`.
+
+# "지금 계산하기" 버튼 준비 (호영이 직접)
+
+통계 화면의 "지금 계산하기"는 Supabase 함수가 GitHub에 "publish 실행"을 요청하는 방식이다. GitHub 토큰은 브라우저나 저장소에 두지 않고 Supabase 비밀값에만 넣는다. 토큰은 Claude에게 보내지 말고 각 화면에 직접 넣는다.
+
+1. **GitHub 토큰 만들기:** GitHub → Settings → Developer settings → Personal access tokens → **Fine-grained tokens** → Generate.
+   - Repository access: **Only select repositories** → `scarypants/review-roaster` 하나만.
+   - Permissions → Repository permissions → **Actions: Read and write** 하나만(나머지는 No access).
+   - 만료일은 90일 정도로 정하고, 만료되면 새로 만들어 2번의 비밀값을 바꾼다.
+2. **Supabase 비밀값:** Project → Edge Functions → Secrets → 이름 `GH_DISPATCH_TOKEN`, 값은 위 토큰.
+3. **함수 올리기:** `supabase/functions/publish-now/index.ts`를 올린다.
+   - 대시보드: Edge Functions → Deploy a new function → 이름 `publish-now` → 파일 내용을 붙여 넣기. **Verify JWT는 켜 둔다.**
+   - 또는 CLI: `supabase functions deploy publish-now --project-ref yynlosvzsfwksvoienxu`
+4. **확인:** 관리자 계정으로 통계 화면 → "지금 계산하기" → "계산을 시작했습니다". GitHub Actions의 publish 실행 목록에 `workflow_dispatch`가 새로 생긴다. 관리자가 아닌 계정으로 누르면 막혀야 한다.

@@ -1,5 +1,5 @@
 // 역할: 관리자 통계 화면. 최근 8주 입력을 읽어 제출 현황, 사람별 시간, 시간대별 인원, 주별 추이를 보여 준다
-import { showAdminLinks, supabase, session, signIn, signOut, whoami, allMembers, availabilitySince, submissionsSince, errorText } from './lib/db.js';
+import { showAdminLinks, publishNow, supabase, session, signIn, signOut, whoami, allMembers, availabilitySince, submissionsSince, errorText } from './lib/db.js';
 import { inputWeek, addDays, fmtDay, closeLabel } from './lib/time.js';
 import { weekStats } from './lib/stats.js';
 import { renderGrid } from './lib/grid.js';
@@ -57,6 +57,21 @@ function drawTrend(weeks, statsOf, nicks) {
   $('trend').replaceChildren(table);
 }
 
+// 지금 계산하기: 요청이 가면 1~3분 안에(사이트 캐시로 최대 10분) 공개 표에 반영된다. 연속으로 누르지 못하게 잠시 막는다
+function setupPublish() {
+  const btn = $('publish-now'), msg = $('publish-status');
+  btn.onclick = async () => {
+    btn.disabled = true; msg.textContent = '계산을 요청하는 중…';
+    try {
+      await publishNow();
+      msg.textContent = '계산을 시작했습니다. 보통 1~3분 안에 공개 표에 반영됩니다(안 바뀌어 보이면 새로고침).';
+    } catch (e) {
+      msg.textContent = `계산을 시작하지 못했습니다: ${e?.message ?? e}`;
+    }
+    setTimeout(() => { btn.disabled = false; }, 30 * 1000);
+  };
+}
+
 async function main() {
   if (!supabase) { $('intro').textContent = 'Supabase 설정 전입니다.'; return; }
   if (!(await session())) {
@@ -90,6 +105,7 @@ async function main() {
 
   $('intro').textContent = `최근 8주(${fmtDay(weeks[0])} ~ ${fmtDay(iw)} 주) 입력 기준입니다. 미제출자는 공개 표에서 지난주 값을 쓰지만, 이 통계는 실제로 등록한 값만 셉니다.`;
   $('body').hidden = false;
+  setupPublish();
   drawSubmitted(iw, statsOf(iw));
   const select = $('week');
   select.replaceChildren(...[...weeks].reverse().map((w) => new Option(`${fmtDay(w)} 주${w === iw ? ' (입력 중)' : ''}`, w)));

@@ -252,3 +252,10 @@ ol#list.candidates li button { margin-left: auto; }
 .input-actions #save, .input-actions #from-review { grid-column: 1 / -1; }
 .input-actions #save { padding: 10px; font-size: 1rem; }
 .input-actions [hidden] { display: none; }
+
+/* 통계 화면: 제출 목록 옆에 "지금 계산하기" */
+.sub-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px 24px; }
+.publish-box { max-width: 18rem; }
+.publish-box .primary { width: 100%; padding: 10px; }
+.publish-box .primary:disabled { opacity: 0.6; cursor: default; }
+.publish-box p { margin: 6px 0 0; font-size: 0.85rem; }
