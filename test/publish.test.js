@@ -38,3 +38,15 @@ test('toInput passes meeting rows by nickname and this week plan only', () => {
   assert.deepEqual(input.meetingSubmitted, [{ week: '2026-12-14', nick: '호영' }]);
   assert.equal(input.meetingPlan.status, 'none');
 });
+
+test('toInput can build another week and keeps only that week overrides', () => {
+  const base = { members: [{ id: 1, nickname: '호영', active: true }], availability: [], submissions: [],
+    overrides: [{ week: '2026-12-07', dow: 1, hour: 9, primary_nick: '호영', backup_nick: null }, { week: '2026-12-14', dow: 2, hour: 9, primary_nick: '호영', backup_nick: null }] };
+  const now = new Date('2026-12-10T00:00:00Z');
+  assert.equal(toInput({ now, ...base }).week, '2026-12-07');
+  assert.deepEqual(toInput({ now, ...base }).overrides.map((o) => o.dow), [1]);
+  const next = toInput({ now, week: '2026-12-14', ...base });
+  assert.equal(next.week, '2026-12-14');
+  assert.equal(next.inputWeek, '2026-12-21');
+  assert.deepEqual(next.overrides.map((o) => o.dow), [2]);
+});

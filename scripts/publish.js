@@ -6,21 +6,22 @@ import { publishedWeek, inputWeek, addDays } from '../docs/lib/time.js';
 const OUT = new URL('../docs/schedule.json', import.meta.url);
 
 // Supabase 행을 buildSchedule 입력으로 바꾼다(아이디는 별명으로만 남는다)
-export function toInput({ now, members, availability, submissions, overrides,
+// week: 어느 주 표를 만들지(기본은 지금 공개 주). 다음 주 표를 미리 만들 때 쓴다
+export function toInput({ now, week = publishedWeek(now), members, availability, submissions, overrides,
   meetingAvailability = [], meetingSubmissions = [], meetingPlans = [] }) {
   const nick = new Map(members.filter((m) => m.active).map((m) => [m.id, m.nickname]));
   const named = (rows) => rows.filter((r) => nick.has(r.member_id)).map(({ member_id, ...r }) => ({ ...r, nick: nick.get(member_id) }));
   return {
     now,
-    week: publishedWeek(now),
-    inputWeek: inputWeek(now),
+    week,
+    inputWeek: addDays(week, 7),
     members: [...nick.values()],
     cells: named(availability),
     submitted: named(submissions),
-    overrides: overrides.map((o) => ({ dow: o.dow, hour: o.hour, primary: o.primary_nick, backup: o.backup_nick })),
+    overrides: overrides.filter((o) => (o.week ?? week) === week).map((o) => ({ dow: o.dow, hour: o.hour, primary: o.primary_nick, backup: o.backup_nick })),
     meetingCells: named(meetingAvailability),
     meetingSubmitted: named(meetingSubmissions),
-    meetingPlan: meetingPlans.find((p) => p.week === publishedWeek(now)) ?? null,
+    meetingPlan: meetingPlans.find((p) => p.week === week) ?? null,
   };
 }
 
@@ -44,17 +45,21 @@ async function getAll(path) {
 
 async function main() {
   const now = new Date();
-  const w = publishedWeek(now), iw = inputWeek(now), last = addDays(w, -7);
+  // 지금 공개 주(w), 입력 중인 주(iw)가 다음 공개 주다. 그 표를 미리 계산해 next로 같이 둔다(새 주 시작 순간에 화면이 바로 바꿔 보여 줌)
+  const w = publishedWeek(now), iw = inputWeek(now), nw = addDays(iw, 7), last = addDays(w, -7);
   const [members, availability, submissions, overrides, meetingAvailability, meetingSubmissions, meetingPlans] = await Promise.all([
     getAll('members?select=id,nickname,active'),
-    getAll(`availability?select=member_id,week,dow,hour&week=in.(${w},${last})`),
-    getAll(`submissions?select=member_id,week&week=in.(${w},${iw})`),
-    getAll(`overrides?select=dow,hour,primary_nick,backup_nick&week=eq.${w}`),
-    getAll(`meeting_availability?select=member_id,week,dow,hour&week=eq.${w}`),
-    getAll(`meeting_submissions?select=member_id,week&week=eq.${w}`),
-    getAll(`meeting_plans?select=week,status,dow,start_hour&week=eq.${w}`),
+    getAll(`availability?select=member_id,week,dow,hour&week=in.(${last},${w},${iw})`),
+    getAll(`submissions?select=member_id,week&week=in.(${w},${iw},${nw})`),
+    getAll(`overrides?select=week,dow,hour,primary_nick,backup_nick&week=in.(${w},${iw})`),
+    getAll(`meeting_availability?select=member_id,week,dow,hour&week=in.(${w},${iw})`),
+    getAll(`meeting_submissions?select=member_id,week&week=in.(${w},${iw})`),
+    getAll(`meeting_plans?select=week,status,dow,start_hour&week=in.(${w},${iw})`),
   ]);
-  const next = buildSchedule(toInput({ now, members, availability, submissions, overrides, meetingAvailability, meetingSubmissions, meetingPlans }));
+  const rows = { now, members, availability, submissions, overrides, meetingAvailability, meetingSubmissions, meetingPlans };
+  const cur = buildSchedule(toInput(rows));
+  const { week_start, input_week, slots, load, submitted, meeting } = buildSchedule(toInput({ ...rows, week: iw }));
+  const next = { ...cur, next: { week_start, input_week, slots, load, submitted, meeting } };
   const prev = await readFile(OUT, 'utf8').then(JSON.parse).catch(() => null);
   if (prev && sameContent(prev, next)) { console.log('unchanged'); return; }
   await writeFile(OUT, JSON.stringify(next, null, 2) + '\n');

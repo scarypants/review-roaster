@@ -64,3 +64,13 @@ test('meeting uses only this week and leaves non-senders unregistered', () => {
   assert.deepEqual(s.meeting.unregistered, ['쿤']);
   assert.deepEqual(s.meeting.candidates[0], { dow: 2, start: 20, end: 22, attend: ['호영'], missing: [] });
 });
+
+import { forNow } from '../docs/lib/schedule.js';
+test('forNow switches to the next week table exactly when that week starts', () => {
+  const data = { week_start: '2026-12-07', slots: ['now'], next: { week_start: '2026-12-14', slots: ['next'] } };
+  const sun2359 = new Date('2026-12-13T14:59:59Z'), mon0000 = new Date('2026-12-13T15:00:00Z'); // 12-13 23:59:59 / 12-14 00:00 KST
+  assert.equal(forNow(data, sun2359).week_start, '2026-12-07');
+  assert.deepEqual(forNow(data, mon0000).slots, ['next']);
+  assert.equal(forNow(data, mon0000).week_start, '2026-12-14');
+  assert.equal(forNow({ week_start: '2026-12-07', slots: [] }, mon0000).week_start, '2026-12-07'); // next가 없으면 그대로
+});

@@ -1,5 +1,6 @@
 // 역할: 공개 화면. schedule.json을 읽어 이번 주 회의, 지금 빌지, 주간 표, 맡은 시간을 그린다
 import { slotOf, publishedWeek, closeLabel } from './lib/time.js';
+import { forNow } from './lib/schedule.js';
 import { renderGrid, DAYS } from './lib/grid.js';
 
 const $ = (id) => document.getElementById(id);
@@ -90,7 +91,7 @@ async function main() {
   try {
     const res = await fetch('schedule.json', { cache: 'no-store' });
     if (!res.ok) throw new Error(res.status);
-    data = await res.json();
+    data = forNow(await res.json(), new Date()); // 새 주가 시작한 순간부터 미리 계산해 둔 다음 주 표로
   } catch {
     $('now-who').textContent = '표를 불러오지 못했습니다';
     $('now-who').classList.add('empty');

@@ -1,6 +1,7 @@
 // 역할: 관리자 화면. 공개 주의 칸별 1순위·대기를 직접 고치거나 고친 것을 지운다
 import { showAdminLinks, supabase, session, signIn, signOut, whoami, activeNicknames, overridesOf, setOverride, errorText } from './lib/db.js';
 import { publishedWeek } from './lib/time.js';
+import { forNow } from './lib/schedule.js';
 import { renderGrid, DAYS } from './lib/grid.js';
 
 const $ = (id) => document.getElementById(id);
@@ -66,7 +67,7 @@ async function main() {
   showAdminLinks(me);
   $('intro').textContent = `${week} 주(현재 공개 중인 표) 수정`;
 
-  schedule = await fetch('schedule.json', { cache: 'no-store' }).then((r) => r.json()).catch(() => null);
+  schedule = await fetch('schedule.json', { cache: 'no-store' }).then((r) => r.json()).then((d) => forNow(d, new Date())).catch(() => null);
   if (schedule?.week_start !== week) status('공개 표가 아직 이번 주로 갱신되지 않았습니다. 가능한 사람 목록이 비어 보일 수 있습니다.');
   nicks = await activeNicknames();
   $('editor').hidden = false; $('fixed').hidden = false;

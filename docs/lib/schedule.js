@@ -1,6 +1,6 @@
 // 역할: Supabase에서 읽은 입력으로 공개 schedule.json 내용을 만든다(지난주 값 이어 쓰기, 관리자 수정 적용, 이번 주 회의)
 import { assignWeek } from './assign.js';
-import { addDays } from './time.js';
+import { addDays, publishedWeek } from './time.js';
 import { meetingOf } from './meeting.js';
 
 const ko = (a, b) => a.localeCompare(b, 'ko');
@@ -47,4 +47,10 @@ export function buildSchedule({ now, week, inputWeek, members, cells, submitted,
       plan: meetingPlan,
     }),
   };
+}
+
+// schedule.json에는 지금 공개 주 표와, 미리 계산해 둔 다음 주 표(next)가 같이 들어 있다.
+// 새 주가 시작하는 순간(월요일 00:00)에 다음 주 표로 바꿔 보여 줘서 00:05 계산을 기다리지 않는다
+export function forNow(data, now) {
+  return data.next?.week_start === publishedWeek(now) ? { ...data, ...data.next } : data;
 }
