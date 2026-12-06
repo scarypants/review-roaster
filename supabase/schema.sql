@@ -94,7 +94,7 @@ language sql stable security definer set search_path = public as $$
   select nickname, is_admin from members where id = me()
 $$;
 
--- 주 W는 W-7일 00:00부터 입력할 수 있다(한국 시간). 마감은 12-14 주부터 직전 일요일 23:59(= W 00:00 전), 그 전 주는 W 17:00
+-- 주 W는 W-7일 00:00부터 입력할 수 있다(한국 시간). 마감은 12-14 주부터 W 월요일 00:00(한국 시간), 그 전 주는 W 17:00
 -- docs/lib/time.js의 closeAt과 같아야 한다
 create or replace function roster_open(p_week date) returns boolean
 language sql stable as $$

@@ -47,7 +47,7 @@ test('11-30 week closes at 19:30 KST (meeting exception)', () => {
   assert.equal(closeLabel('2026-12-07'), '12월 7일(월) 17:00');
 });
 
-test('from the 12-14 week input closes Sunday 23:59 KST', () => {
+test('from the 12-14 week input closes Monday 00:00 KST', () => {
   const sun2359 = at('2026-12-13T14:59:59Z'), mon0000 = at('2026-12-13T15:00:00Z'); // 12-13(일) 23:59:59 / 12-14(월) 00:00 KST
   assert.equal(isOpen('2026-12-14', sun2359), true);
   assert.equal(isOpen('2026-12-14', mon0000), false);
@@ -55,7 +55,7 @@ test('from the 12-14 week input closes Sunday 23:59 KST', () => {
   assert.equal(publishedWeek(sun2359), '2026-12-07');
   assert.equal(inputWeek(mon0000), '2026-12-21');
   assert.equal(publishedWeek(mon0000), '2026-12-14');
-  assert.equal(closeLabel('2026-12-14'), '12월 13일(일) 23:59');
+  assert.equal(closeLabel('2026-12-14'), '12월 14일(월) 00:00');
   // 12-07 주는 예전대로 월요일 17:00. 그사이(12-07 00:00~17:00) 입력 화면은 12-07 주를 보여 준다
   assert.equal(inputWeek(at('2026-12-07T07:59:00Z')), '2026-12-07');
   assert.equal(inputWeek(at('2026-12-07T08:00:00Z')), '2026-12-14');
