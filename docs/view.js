@@ -1,6 +1,7 @@
 // 역할: 공개 화면. schedule.json을 읽어 이번 주 회의, 지금 빌지, 주간 표, 맡은 시간을 그린다
 import { slotOf, publishedWeek, closeLabel } from './lib/time.js';
 import { forNow } from './lib/schedule.js';
+import { startText } from './lib/meeting.js';
 import { renderGrid, DAYS } from './lib/grid.js';
 
 const $ = (id) => document.getElementById(id);
@@ -52,7 +53,7 @@ function drawWeek(data, now) {
 }
 
 // 회의: 관리자가 정했으면 그 시간, 아니면 후보(확정 전), 회의 없음이면 그렇게만
-const hours = (c) => `${DAYS[c.dow - 1]}요일 ${c.start}~${c.end}시`;
+const hours = (c) => `${DAYS[c.dow - 1]}요일 ${startText(c.start)} 시작`;
 const who = (c, total) => `등록한 ${total}명 중 ${c.attend.length}명${c.missing.length ? ` (못 옴: ${c.missing.join(', ')})` : ''}`;
 function drawMeeting(m) {
   if (!m) return; // 회의 기능 전에 만든 schedule.json
@@ -72,7 +73,7 @@ function drawMeeting(m) {
     const total = m.candidates[0] ? m.candidates[0].attend.length + m.candidates[0].missing.length : 0;
     list.innerHTML = m.candidates.map((c) => `<li><b>${hours(c)}</b>: ${who(c, total)}</li>`).join('');
     list.hidden = !m.candidates.length;
-    $('meeting-meta').textContent = [m.candidates.length ? '관리자가 확정하면 이 자리에 회의 시간이 표시됩니다.' : '회의 시간을 등록한 사람이 없거나 2시간이 맞는 시간이 없습니다.', unregistered].filter(Boolean).join('\n');
+    $('meeting-meta').textContent = [m.candidates.length ? '관리자가 확정하면 이 자리에 회의 시간이 표시됩니다.' : '회의 시간을 등록한 사람이 없거나 가능하다고 한 시간이 없습니다.', unregistered].filter(Boolean).join('\n');
   }
 }
 

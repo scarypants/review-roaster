@@ -62,7 +62,7 @@ test('meeting uses only this week and leaves non-senders unregistered', () => {
     meetingSubmitted: [{ nick: '호영', week: '2026-11-30' }, { nick: '쿤', week: '2026-11-23' }] });
   assert.equal(s.meeting.status, 'candidates');
   assert.deepEqual(s.meeting.unregistered, ['쿤']);
-  assert.deepEqual(s.meeting.candidates[0], { dow: 2, start: 20, end: 22, attend: ['호영'], missing: [] });
+  assert.deepEqual(s.meeting.candidates[0], { dow: 2, start: 20, attend: ['호영'], missing: [] });
 });
 
 import { forNow } from '../docs/lib/schedule.js';

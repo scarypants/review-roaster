@@ -49,14 +49,19 @@ create table if not exists meeting_submissions (
   primary key (member_id, week)
 );
 
--- 관리자 결정: 'set'은 확정 시간(시작 시각부터 2시간), 'none'은 그 주 회의 없음. 행이 없으면 후보만 보여 준다
+-- 관리자 결정: 'set'은 확정한 시작 시각(30분 단위, 19.5 = 19:30), 'none'은 그 주 회의 없음. 행이 없으면 후보만 보여 준다
 create table if not exists meeting_plans (
   week date primary key,
   status text not null check (status in ('set', 'none')),
   dow smallint check (dow between 1 and 7),
-  start_hour smallint check (start_hour between 9 and 22),
+  start_hour numeric(3,1),
   check (status = 'none' or (dow is not null and start_hour is not null))
 );
+-- 예전 표(정시, 9~22시)를 30분 단위로 바꾼다. 다시 실행해도 안전하다
+alter table meeting_plans alter column start_hour type numeric(3,1);
+alter table meeting_plans drop constraint if exists meeting_plans_start_hour_check;
+alter table meeting_plans add constraint meeting_plans_start_hour_check
+  check (start_hour between 9 and 23.5 and start_hour * 2 = floor(start_hour * 2));
 
 alter table members enable row level security;
 alter table availability enable row level security;
@@ -184,8 +189,9 @@ begin
     on conflict (member_id, week) do update set submitted_at = now();
 end $$;
 
--- 관리자 회의 결정. p_status: 'set'(p_dow·p_start 시작 2시간), 'none'(회의 없음), null(결정 지우고 후보로 돌아감)
-create or replace function set_meeting(p_week date, p_status text, p_dow int, p_start int) returns void
+-- 관리자 회의 결정. p_status: 'set'(p_dow 요일 p_start 시작), 'none'(회의 없음), null(결정 지우고 후보로 돌아감)
+drop function if exists set_meeting(date, text, int, int);
+create or replace function set_meeting(p_week date, p_status text, p_dow int, p_start numeric) returns void
 language plpgsql security definer set search_path = public as $$
 begin
   if not am_admin() then raise exception 'not_admin'; end if;
@@ -202,7 +208,7 @@ end $$;
 
 revoke execute on function me(), am_admin(), whoami(), roster_open(date),
   save_availability(date, int[]), set_override(date, int, int, text, text),
-  save_meeting(date, int[]), set_meeting(date, text, int, int) from public, anon;
+  save_meeting(date, int[]), set_meeting(date, text, int, numeric) from public, anon;
 grant execute on function me(), am_admin(), whoami(), roster_open(date),
   save_availability(date, int[]), set_override(date, int, int, text, text),
-  save_meeting(date, int[]), set_meeting(date, text, int, int) to authenticated;
+  save_meeting(date, int[]), set_meeting(date, text, int, numeric) to authenticated;

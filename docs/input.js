@@ -2,6 +2,7 @@
 import { showAdminLinks, supabase, session, signIn, signOut, whoami, myCells, saveAvailability, myMeetingCells, saveMeeting, meetingPlan, errorText } from './lib/db.js';
 import { inputWeek, isOpen, addDays, fmtDay, msUntilClose, closeLabel } from './lib/time.js';
 import { renderGrid, enableDrag, DAYS } from './lib/grid.js';
+import { startText } from './lib/meeting.js';
 
 const $ = (id) => document.getElementById(id);
 const status = (t) => { $('status').textContent = t; };
@@ -75,7 +76,7 @@ async function switchTo(next, plan) {
   const note = $('meeting-note');
   note.hidden = mode !== 'meeting' || !plan;
   if (plan?.status === 'none') note.textContent = '이번 주는 회의가 없습니다. 입력하지 않아도 됩니다.';
-  if (plan?.status === 'set') note.textContent = `이번 주 회의는 ${DAYS[plan.dow - 1]}요일 ${plan.start_hour}~${plan.start_hour + 2}시로 이미 정해졌습니다.`;
+  if (plan?.status === 'set') note.textContent = `이번 주 회의는 ${DAYS[plan.dow - 1]}요일 ${startText(plan.start_hour)} 시작으로 이미 정해졌습니다.`;
   cells.clear();
   for (const c of await MODES[mode].load(week)) cells.add(c);
   draw();
