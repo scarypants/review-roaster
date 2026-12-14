@@ -28,7 +28,7 @@ function drawNow(data, now) {
   ];
   $('now-meta').innerHTML = meta.filter(Boolean).join('');
   if (data.week_start !== publishedWeek(now)) {
-    $('now-meta').insertAdjacentHTML('beforeend', '<span class="muted">새 주 표 갱신 대기 중(15분 간격)</span>');
+    $('now-meta').insertAdjacentHTML('beforeend', '<span class="muted">새 주 표 갱신 대기 중</span>');
   }
 }
 

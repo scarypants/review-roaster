@@ -1,5 +1,5 @@
 // 역할: 관리자 회의 화면. 주별 회의 후보를 보고 확정하거나, 직접 시간을 넣거나, 회의 없음으로 둔다
-import { showAdminLinks, supabase, session, signIn, signOut, whoami, allMembers, meetingRows, meetingPlan, setMeeting, errorText } from './lib/db.js';
+import { showAdminLinks, supabase, session, signIn, signOut, whoami, allMembers, meetingRows, meetingPlan, setMeeting, publishAfterSave, errorText } from './lib/db.js';
 import { publishedWeek, addDays, fmtDay } from './lib/time.js';
 import { meetingOf, startText } from './lib/meeting.js';
 import { DAYS } from './lib/grid.js';
@@ -37,7 +37,7 @@ async function decide(kind, dow, start, done) {
   try {
     await setMeeting(week(), kind, dow ?? null, start ?? null);
     await show();
-    status(`${done} 공개 화면에는 그 주가 공개되는 동안 15분 안에 반영됩니다.`);
+    status(`${done} ${await publishAfterSave()}`);
   } catch (e) { status(errorText(e)); }
 }
 

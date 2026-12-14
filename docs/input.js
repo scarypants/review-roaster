@@ -129,7 +129,7 @@ async function main() {
     try {
       await MODES[mode].save(week, [...cells].sort((a, b) => a - b));
       dirty = false;
-      status(`${MODES[mode].name} 시간을 저장했습니다(${cells.size}칸). ${closeLabel(week)} 마감 후 15분 안에 공개 표에 반영됩니다.`);
+      status(`${MODES[mode].name} 시간을 저장했습니다(${cells.size}칸). ${closeLabel(week)} 마감 뒤 공개 표에 반영됩니다.`);
     } catch (e) { status(errorText(e)); }
   });
 }

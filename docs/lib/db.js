@@ -89,6 +89,16 @@ export async function publishNow() {
   return data;
 }
 
+// 관리자가 저장한 뒤 바로 계산을 시작하고, 화면에 덧붙일 안내를 돌려준다(저장은 이미 끝났으므로 실패해도 던지지 않는다)
+export async function publishAfterSave() {
+  try {
+    await publishNow();
+    return '계산을 시작했습니다. 1~3분 안에 공개 화면에 반영됩니다.';
+  } catch {
+    return '바로 계산하지 못했습니다. 통계 화면의 "지금 계산하기"를 눌러 주세요.';
+  }
+}
+
 export async function overridesOf(week) {
   return must(await supabase.from('overrides').select('dow,hour,primary_nick,backup_nick').eq('week', week));
 }

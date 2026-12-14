@@ -1,5 +1,5 @@
 // 역할: 관리자 화면. 공개 주의 칸별 1순위·대기를 직접 고치거나 고친 것을 지운다
-import { showAdminLinks, supabase, session, signIn, signOut, whoami, activeNicknames, overridesOf, setOverride, errorText } from './lib/db.js';
+import { showAdminLinks, supabase, session, signIn, signOut, whoami, activeNicknames, overridesOf, setOverride, publishAfterSave, errorText } from './lib/db.js';
 import { publishedWeek } from './lib/time.js';
 import { forNow } from './lib/schedule.js';
 import { renderGrid, DAYS } from './lib/grid.js';
@@ -46,7 +46,7 @@ async function save(primary, backup, done) {
   try {
     await setOverride(week, picked.dow, picked.hour, primary || null, backup || null);
     await reload();
-    status(`${done} 15분 안에 공개 표에 반영됩니다.`);
+    status(`${done} ${await publishAfterSave()}`);
   } catch (e) { status(errorText(e)); }
 }
 
