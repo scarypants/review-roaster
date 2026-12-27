@@ -1,28 +1,36 @@
 {
-  "generated_at": "2026-12-27T13:01:05.441Z",
-  "week_start": "2026-12-21",
-  "input_week": "2026-12-28",
+  "generated_at": "2026-12-27T16:42:20.994Z",
+  "week_start": "2026-12-28",
+  "input_week": "2027-01-04",
   "timezone": "Asia/Seoul",
   "slots": [
     {
       "dow": 1,
       "hour": 0,
       "available": [
+        "가브리살",
+        "게로링",
         "전복밥",
-        "천잉쉰"
+        "천잉쉰",
+        "쿤",
+        "호영"
       ],
-      "primary": "전복밥",
-      "backup": "천잉쉰"
+      "primary": "가브리살",
+      "backup": "게로링"
     },
     {
       "dow": 1,
       "hour": 1,
       "available": [
+        "가브리살",
+        "게로링",
         "전복밥",
-        "천잉쉰"
+        "천잉쉰",
+        "쿤",
+        "호영"
       ],
-      "primary": "전복밥",
-      "backup": "천잉쉰"
+      "primary": "가브리살",
+      "backup": "게로링"
     },
     {
       "dow": 1,
@@ -93,166 +101,181 @@
       "dow": 1,
       "hour": 11,
       "available": [
-        "가브리살"
+        "가브리살",
+        "호영"
       ],
-      "primary": "가브리살",
-      "backup": null
+      "primary": "호영",
+      "backup": "가브리살"
     },
     {
       "dow": 1,
       "hour": 12,
       "available": [
-        "가브리살"
+        "가브리살",
+        "게로링",
+        "호영"
       ],
-      "primary": "가브리살",
-      "backup": null
+      "primary": "호영",
+      "backup": "게로링"
     },
     {
       "dow": 1,
       "hour": 13,
       "available": [
-        "가브리살"
+        "가브리살",
+        "게로링",
+        "천잉쉰",
+        "호영"
       ],
-      "primary": "가브리살",
-      "backup": null
+      "primary": "호영",
+      "backup": "게로링"
     },
     {
       "dow": 1,
       "hour": 14,
       "available": [
         "가브리살",
+        "게로링",
         "천잉쉰",
-        "쿤"
+        "쿤",
+        "호영"
       ],
-      "primary": "쿤",
-      "backup": "천잉쉰"
+      "primary": "게로링",
+      "backup": "쿤"
     },
     {
       "dow": 1,
       "hour": 15,
       "available": [
         "가브리살",
-        "김왁수",
         "전복밥",
         "천잉쉰",
-        "쿤"
+        "쿤",
+        "호영"
       ],
-      "primary": "쿤",
-      "backup": "김왁수"
+      "primary": "전복밥",
+      "backup": "쿤"
     },
     {
       "dow": 1,
       "hour": 16,
       "available": [
         "가브리살",
-        "김왁수",
         "전복밥",
         "천잉쉰",
-        "쿤"
+        "쿤",
+        "호영"
       ],
-      "primary": "쿤",
-      "backup": "김왁수"
+      "primary": "전복밥",
+      "backup": "쿤"
     },
     {
       "dow": 1,
       "hour": 17,
       "available": [
-        "김왁수",
+        "가브리살",
         "전복밥",
         "천잉쉰",
         "쿤"
       ],
-      "primary": "김왁수",
-      "backup": "천잉쉰"
+      "primary": "전복밥",
+      "backup": "쿤"
     },
     {
       "dow": 1,
       "hour": 18,
       "available": [
-        "김왁수",
+        "가브리살",
         "전복밥",
         "천잉쉰",
         "쿤"
       ],
-      "primary": "김왁수",
+      "primary": "쿤",
       "backup": "천잉쉰"
     },
     {
       "dow": 1,
       "hour": 19,
       "available": [
-        "김왁수",
+        "가브리살",
         "전복밥",
         "천잉쉰",
         "쿤"
       ],
-      "primary": "김왁수",
+      "primary": "쿤",
       "backup": "천잉쉰"
     },
     {
       "dow": 1,
       "hour": 20,
       "available": [
-        "김왁수",
+        "가브리살",
         "전복밥",
         "천잉쉰",
         "쿤"
       ],
-      "primary": "김왁수",
+      "primary": "쿤",
       "backup": "천잉쉰"
     },
     {
       "dow": 1,
       "hour": 21,
       "available": [
-        "김왁수",
+        "가브리살",
         "전복밥",
         "천잉쉰",
         "쿤"
       ],
-      "primary": "천잉쉰",
-      "backup": "전복밥"
+      "primary": "쿤",
+      "backup": "천잉쉰"
     },
     {
       "dow": 1,
       "hour": 22,
       "available": [
-        "김왁수",
+        "가브리살",
         "전복밥",
         "천잉쉰",
         "쿤"
       ],
       "primary": "천잉쉰",
-      "backup": "전복밥"
+      "backup": "가브리살"
     },
     {
       "dow": 1,
       "hour": 23,
       "available": [
-        "김왁수",
+        "가브리살",
         "전복밥",
-        "천잉쉰"
+        "천잉쉰",
+        "쿤"
       ],
       "primary": "천잉쉰",
-      "backup": "전복밥"
+      "backup": "가브리살"
     },
     {
       "dow": 2,
       "hour": 0,
       "available": [
-        "천잉쉰"
+        "가브리살",
+        "전복밥",
+        "천잉쉰",
+        "쿤"
       ],
       "primary": "천잉쉰",
-      "backup": null
+      "backup": "가브리살"
     },
     {
       "dow": 2,
       "hour": 1,
       "available": [
-        "천잉쉰"
+        "가브리살",
+        "전복밥",
+        "천잉쉰",
+        "쿤"
       ],
       "primary": "천잉쉰",
-      "backup": null
+      "backup": "가브리살"
     },
     {
       "dow": 2,
@@ -323,38 +346,48 @@
       "dow": 2,
       "hour": 11,
       "available": [
-        "가브리살"
+        "가브리살",
+        "호영"
       ],
       "primary": "가브리살",
-      "backup": null
+      "backup": "호영"
     },
     {
       "dow": 2,
       "hour": 12,
       "available": [
-        "가브리살"
+        "가브리살",
+        "게로링",
+        "김왁수",
+        "호영"
       ],
-      "primary": "가브리살",
-      "backup": null
+      "primary": "김왁수",
+      "backup": "게로링"
     },
     {
       "dow": 2,
       "hour": 13,
       "available": [
-        "가브리살"
+        "가브리살",
+        "게로링",
+        "김왁수",
+        "천잉쉰",
+        "호영"
       ],
-      "primary": "가브리살",
-      "backup": null
+      "primary": "김왁수",
+      "backup": "게로링"
     },
     {
       "dow": 2,
       "hour": 14,
       "available": [
         "가브리살",
+        "김왁수",
         "천잉쉰",
-        "쿤"
+        "쿤",
+        "호영"
       ],
-      "primary": "쿤",
+      "primary": "김왁수",
       "backup": "가브리살"
     },
     {
@@ -363,11 +396,13 @@
       "available": [
         "가브리살",
         "김왁수",
+        "전복밥",
         "천잉쉰",
-        "쿤"
+        "쿤",
+        "호영"
       ],
-      "primary": "쿤",
-      "backup": "김왁수"
+      "primary": "김왁수",
+      "backup": "가브리살"
     },
     {
       "dow": 2,
@@ -375,11 +410,13 @@
       "available": [
         "가브리살",
         "김왁수",
+        "전복밥",
         "천잉쉰",
-        "쿤"
+        "쿤",
+        "호영"
       ],
-      "primary": "쿤",
-      "backup": "김왁수"
+      "primary": "김왁수",
+      "backup": "가브리살"
     },
     {
       "dow": 2,
@@ -387,11 +424,12 @@
       "available": [
         "가브리살",
         "김왁수",
+        "전복밥",
         "천잉쉰",
         "쿤"
       ],
-      "primary": "쿤",
-      "backup": "김왁수"
+      "primary": "김왁수",
+      "backup": "가브리살"
     },
     {
       "dow": 2,
@@ -399,11 +437,12 @@
       "available": [
         "가브리살",
         "김왁수",
+        "전복밥",
         "천잉쉰",
         "쿤"
       ],
-      "primary": "김왁수",
-      "backup": "가브리살"
+      "primary": "가브리살",
+      "backup": "전복밥"
     },
     {
       "dow": 2,
@@ -411,11 +450,12 @@
       "available": [
         "가브리살",
         "김왁수",
+        "전복밥",
         "천잉쉰",
         "쿤"
       ],
-      "primary": "김왁수",
-      "backup": "가브리살"
+      "primary": "가브리살",
+      "backup": "전복밥"
     },
     {
       "dow": 2,
@@ -423,24 +463,25 @@
       "available": [
         "가브리살",
         "김왁수",
+        "전복밥",
         "천잉쉰",
         "쿤"
       ],
-      "primary": "김왁수",
-      "backup": "가브리살"
+      "primary": "가브리살",
+      "backup": "전복밥"
     },
     {
       "dow": 2,
       "hour": 21,
       "available": [
         "가브리살",
-        "게로링",
         "김왁수",
+        "전복밥",
         "천잉쉰",
         "쿤"
       ],
-      "primary": "게로링",
-      "backup": "가브리살"
+      "primary": "전복밥",
+      "backup": "쿤"
     },
     {
       "dow": 2,
@@ -449,11 +490,12 @@
         "가브리살",
         "게로링",
         "김왁수",
+        "전복밥",
         "천잉쉰",
         "쿤"
       ],
       "primary": "게로링",
-      "backup": "가브리살"
+      "backup": "전복밥"
     },
     {
       "dow": 2,
@@ -462,10 +504,12 @@
         "가브리살",
         "게로링",
         "김왁수",
-        "천잉쉰"
+        "전복밥",
+        "천잉쉰",
+        "쿤"
       ],
       "primary": "게로링",
-      "backup": "가브리살"
+      "backup": "전복밥"
     },
     {
       "dow": 3,
@@ -473,251 +517,27 @@
       "available": [
         "가브리살",
         "게로링",
-        "천잉쉰"
+        "전복밥",
+        "천잉쉰",
+        "쿤"
       ],
       "primary": "게로링",
-      "backup": "가브리살"
+      "backup": "전복밥"
     },
     {
       "dow": 3,
       "hour": 1,
       "available": [
         "가브리살",
-        "게로링",
-        "천잉쉰"
-      ],
-      "primary": "게로링",
-      "backup": "가브리살"
-    },
-    {
-      "dow": 3,
-      "hour": 2,
-      "available": [
-        "천잉쉰"
-      ],
-      "primary": "천잉쉰",
-      "backup": null
-    },
-    {
-      "dow": 3,
-      "hour": 3,
-      "available": [],
-      "primary": null,
-      "backup": null
-    },
-    {
-      "dow": 3,
-      "hour": 4,
-      "available": [],
-      "primary": null,
-      "backup": null
-    },
-    {
-      "dow": 3,
-      "hour": 5,
-      "available": [],
-      "primary": null,
-      "backup": null
-    },
-    {
-      "dow": 3,
-      "hour": 6,
-      "available": [],
-      "primary": null,
-      "backup": null
-    },
-    {
-      "dow": 3,
-      "hour": 7,
-      "available": [],
-      "primary": null,
-      "backup": null
-    },
-    {
-      "dow": 3,
-      "hour": 8,
-      "available": [],
-      "primary": null,
-      "backup": null
-    },
-    {
-      "dow": 3,
-      "hour": 9,
-      "available": [],
-      "primary": null,
-      "backup": null
-    },
-    {
-      "dow": 3,
-      "hour": 10,
-      "available": [],
-      "primary": null,
-      "backup": null
-    },
-    {
-      "dow": 3,
-      "hour": 11,
-      "available": [
-        "가브리살"
-      ],
-      "primary": "가브리살",
-      "backup": null
-    },
-    {
-      "dow": 3,
-      "hour": 12,
-      "available": [
-        "가브리살"
-      ],
-      "primary": "가브리살",
-      "backup": null
-    },
-    {
-      "dow": 3,
-      "hour": 13,
-      "available": [
-        "가브리살"
-      ],
-      "primary": "가브리살",
-      "backup": null
-    },
-    {
-      "dow": 3,
-      "hour": 14,
-      "available": [
-        "가브리살",
+        "전복밥",
         "천잉쉰",
         "쿤"
       ],
-      "primary": "가브리살",
+      "primary": "전복밥",
       "backup": "쿤"
     },
     {
       "dow": 3,
-      "hour": 15,
-      "available": [
-        "가브리살",
-        "천잉쉰",
-        "쿤"
-      ],
-      "primary": "쿤",
-      "backup": "천잉쉰"
-    },
-    {
-      "dow": 3,
-      "hour": 16,
-      "available": [
-        "가브리살",
-        "천잉쉰",
-        "쿤"
-      ],
-      "primary": "쿤",
-      "backup": "천잉쉰"
-    },
-    {
-      "dow": 3,
-      "hour": 17,
-      "available": [
-        "가브리살",
-        "천잉쉰",
-        "쿤"
-      ],
-      "primary": "쿤",
-      "backup": "천잉쉰"
-    },
-    {
-      "dow": 3,
-      "hour": 18,
-      "available": [
-        "가브리살",
-        "천잉쉰",
-        "쿤"
-      ],
-      "primary": "쿤",
-      "backup": "천잉쉰"
-    },
-    {
-      "dow": 3,
-      "hour": 19,
-      "available": [
-        "가브리살",
-        "천잉쉰",
-        "쿤"
-      ],
-      "primary": "천잉쉰",
-      "backup": "가브리살"
-    },
-    {
-      "dow": 3,
-      "hour": 20,
-      "available": [
-        "가브리살",
-        "천잉쉰",
-        "쿤"
-      ],
-      "primary": "천잉쉰",
-      "backup": "가브리살"
-    },
-    {
-      "dow": 3,
-      "hour": 21,
-      "available": [
-        "가브리살",
-        "천잉쉰",
-        "쿤"
-      ],
-      "primary": "천잉쉰",
-      "backup": "가브리살"
-    },
-    {
-      "dow": 3,
-      "hour": 22,
-      "available": [
-        "가브리살",
-        "게로링",
-        "천잉쉰",
-        "쿤"
-      ],
-      "primary": "게로링",
-      "backup": "가브리살"
-    },
-    {
-      "dow": 3,
-      "hour": 23,
-      "available": [
-        "가브리살",
-        "게로링",
-        "천잉쉰"
-      ],
-      "primary": "게로링",
-      "backup": "가브리살"
-    },
-    {
-      "dow": 4,
-      "hour": 0,
-      "available": [
-        "가브리살",
-        "게로링",
-        "천잉쉰",
-        "호영"
-      ],
-      "primary": "호영",
-      "backup": "게로링"
-    },
-    {
-      "dow": 4,
-      "hour": 1,
-      "available": [
-        "가브리살",
-        "게로링",
-        "천잉쉰",
-        "호영"
-      ],
-      "primary": "호영",
-      "backup": "게로링"
-    },
-    {
-      "dow": 4,
       "hour": 2,
       "available": [
         "천잉쉰"
@@ -726,63 +546,63 @@
       "backup": null
     },
     {
-      "dow": 4,
+      "dow": 3,
       "hour": 3,
       "available": [],
       "primary": null,
       "backup": null
     },
     {
-      "dow": 4,
+      "dow": 3,
       "hour": 4,
       "available": [],
       "primary": null,
       "backup": null
     },
     {
-      "dow": 4,
+      "dow": 3,
       "hour": 5,
       "available": [],
       "primary": null,
       "backup": null
     },
     {
-      "dow": 4,
+      "dow": 3,
       "hour": 6,
       "available": [],
       "primary": null,
       "backup": null
     },
     {
-      "dow": 4,
+      "dow": 3,
       "hour": 7,
       "available": [],
       "primary": null,
       "backup": null
     },
     {
-      "dow": 4,
+      "dow": 3,
       "hour": 8,
       "available": [],
       "primary": null,
       "backup": null
     },
     {
-      "dow": 4,
+      "dow": 3,
       "hour": 9,
       "available": [],
       "primary": null,
       "backup": null
     },
     {
-      "dow": 4,
+      "dow": 3,
       "hour": 10,
       "available": [],
       "primary": null,
       "backup": null
     },
     {
-      "dow": 4,
+      "dow": 3,
       "hour": 11,
       "available": [
         "가브리살"
@@ -791,129 +611,105 @@
       "backup": null
     },
     {
-      "dow": 4,
+      "dow": 3,
       "hour": 12,
       "available": [
-        "가브리살",
-        "호영"
+        "가브리살"
       ],
-      "primary": "호영",
-      "backup": "가브리살"
+      "primary": "가브리살",
+      "backup": null
     },
     {
-      "dow": 4,
+      "dow": 3,
       "hour": 13,
       "available": [
         "가브리살",
-        "호영"
+        "천잉쉰"
       ],
-      "primary": "호영",
-      "backup": "가브리살"
+      "primary": "가브리살",
+      "backup": "천잉쉰"
     },
     {
-      "dow": 4,
+      "dow": 3,
       "hour": 14,
       "available": [
         "가브리살",
         "천잉쉰",
+        "쿤"
+      ],
+      "primary": "쿤",
+      "backup": "천잉쉰"
+    },
+    {
+      "dow": 3,
+      "hour": 15,
+      "available": [
+        "가브리살",
+        "천잉쉰",
+        "쿤"
+      ],
+      "primary": "쿤",
+      "backup": "천잉쉰"
+    },
+    {
+      "dow": 3,
+      "hour": 16,
+      "available": [
+        "가브리살",
+        "천잉쉰",
+        "쿤"
+      ],
+      "primary": "쿤",
+      "backup": "천잉쉰"
+    },
+    {
+      "dow": 3,
+      "hour": 17,
+      "available": [
+        "가브리살",
+        "천잉쉰",
+        "쿤"
+      ],
+      "primary": "쿤",
+      "backup": "천잉쉰"
+    },
+    {
+      "dow": 3,
+      "hour": 18,
+      "available": [
+        "가브리살",
+        "천잉쉰",
+        "쿤"
+      ],
+      "primary": "쿤",
+      "backup": "천잉쉰"
+    },
+    {
+      "dow": 3,
+      "hour": 19,
+      "available": [
+        "가브리살",
+        "천잉쉰",
         "쿤",
         "호영"
       ],
       "primary": "호영",
-      "backup": "가브리살"
+      "backup": "천잉쉰"
     },
     {
-      "dow": 4,
-      "hour": 15,
-      "available": [
-        "가브리살",
-        "게로링",
-        "김왁수",
-        "전복밥",
-        "천잉쉰",
-        "쿤",
-        "호영"
-      ],
-      "primary": "전복밥",
-      "backup": "호영"
-    },
-    {
-      "dow": 4,
-      "hour": 16,
-      "available": [
-        "가브리살",
-        "게로링",
-        "김왁수",
-        "전복밥",
-        "천잉쉰",
-        "쿤",
-        "호영"
-      ],
-      "primary": "전복밥",
-      "backup": "호영"
-    },
-    {
-      "dow": 4,
-      "hour": 17,
-      "available": [
-        "가브리살",
-        "게로링",
-        "김왁수",
-        "전복밥",
-        "천잉쉰",
-        "쿤",
-        "호영"
-      ],
-      "primary": "전복밥",
-      "backup": "호영"
-    },
-    {
-      "dow": 4,
-      "hour": 18,
-      "available": [
-        "가브리살",
-        "게로링",
-        "김왁수",
-        "전복밥",
-        "천잉쉰",
-        "쿤",
-        "호영"
-      ],
-      "primary": "전복밥",
-      "backup": "호영"
-    },
-    {
-      "dow": 4,
-      "hour": 19,
-      "available": [
-        "가브리살",
-        "게로링",
-        "김왁수",
-        "전복밥",
-        "천잉쉰",
-        "쿤",
-        "호영"
-      ],
-      "primary": "전복밥",
-      "backup": "호영"
-    },
-    {
-      "dow": 4,
+      "dow": 3,
       "hour": 20,
       "available": [
         "가브리살",
-        "게로링",
-        "김왁수",
-        "전복밥",
         "천잉쉰",
         "쿤",
         "호영"
       ],
-      "primary": "전복밥",
-      "backup": "호영"
+      "primary": "호영",
+      "backup": "천잉쉰"
     },
     {
-      "dow": 4,
+      "dow": 3,
       "hour": 21,
       "available": [
         "가브리살",
@@ -924,10 +720,10 @@
         "호영"
       ],
       "primary": "호영",
-      "backup": "김왁수"
+      "backup": "전복밥"
     },
     {
-      "dow": 4,
+      "dow": 3,
       "hour": 22,
       "available": [
         "가브리살",
@@ -938,53 +734,304 @@
         "호영"
       ],
       "primary": "호영",
-      "backup": "김왁수"
+      "backup": "전복밥"
     },
     {
-      "dow": 4,
+      "dow": 3,
       "hour": 23,
       "available": [
         "가브리살",
         "김왁수",
         "전복밥",
         "천잉쉰",
+        "쿤",
         "호영"
       ],
       "primary": "호영",
+      "backup": "전복밥"
+    },
+    {
+      "dow": 4,
+      "hour": 0,
+      "available": [
+        "가브리살",
+        "김왁수",
+        "전복밥",
+        "천잉쉰",
+        "쿤",
+        "호영"
+      ],
+      "primary": "전복밥",
       "backup": "김왁수"
+    },
+    {
+      "dow": 4,
+      "hour": 1,
+      "available": [
+        "가브리살",
+        "김왁수",
+        "전복밥",
+        "천잉쉰",
+        "쿤",
+        "호영"
+      ],
+      "primary": "전복밥",
+      "backup": "김왁수"
+    },
+    {
+      "dow": 4,
+      "hour": 2,
+      "available": [
+        "천잉쉰",
+        "호영"
+      ],
+      "primary": "천잉쉰",
+      "backup": "호영"
+    },
+    {
+      "dow": 4,
+      "hour": 3,
+      "available": [],
+      "primary": null,
+      "backup": null
+    },
+    {
+      "dow": 4,
+      "hour": 4,
+      "available": [],
+      "primary": null,
+      "backup": null
+    },
+    {
+      "dow": 4,
+      "hour": 5,
+      "available": [],
+      "primary": null,
+      "backup": null
+    },
+    {
+      "dow": 4,
+      "hour": 6,
+      "available": [],
+      "primary": null,
+      "backup": null
+    },
+    {
+      "dow": 4,
+      "hour": 7,
+      "available": [],
+      "primary": null,
+      "backup": null
+    },
+    {
+      "dow": 4,
+      "hour": 8,
+      "available": [],
+      "primary": null,
+      "backup": null
+    },
+    {
+      "dow": 4,
+      "hour": 9,
+      "available": [],
+      "primary": null,
+      "backup": null
+    },
+    {
+      "dow": 4,
+      "hour": 10,
+      "available": [],
+      "primary": null,
+      "backup": null
+    },
+    {
+      "dow": 4,
+      "hour": 11,
+      "available": [
+        "호영"
+      ],
+      "primary": "호영",
+      "backup": null
+    },
+    {
+      "dow": 4,
+      "hour": 12,
+      "available": [
+        "게로링",
+        "김왁수",
+        "호영"
+      ],
+      "primary": "게로링",
+      "backup": "김왁수"
+    },
+    {
+      "dow": 4,
+      "hour": 13,
+      "available": [
+        "게로링",
+        "김왁수",
+        "천잉쉰",
+        "호영"
+      ],
+      "primary": "게로링",
+      "backup": "김왁수"
+    },
+    {
+      "dow": 4,
+      "hour": 14,
+      "available": [
+        "게로링",
+        "김왁수",
+        "천잉쉰",
+        "쿤",
+        "호영"
+      ],
+      "primary": "게로링",
+      "backup": "김왁수"
+    },
+    {
+      "dow": 4,
+      "hour": 15,
+      "available": [
+        "김왁수",
+        "전복밥",
+        "천잉쉰",
+        "쿤",
+        "호영"
+      ],
+      "primary": "김왁수",
+      "backup": "전복밥"
+    },
+    {
+      "dow": 4,
+      "hour": 16,
+      "available": [
+        "전복밥",
+        "천잉쉰",
+        "쿤",
+        "호영"
+      ],
+      "primary": "전복밥",
+      "backup": "천잉쉰"
+    },
+    {
+      "dow": 4,
+      "hour": 17,
+      "available": [
+        "전복밥",
+        "천잉쉰",
+        "쿤",
+        "호영"
+      ],
+      "primary": "전복밥",
+      "backup": "천잉쉰"
+    },
+    {
+      "dow": 4,
+      "hour": 18,
+      "available": [
+        "전복밥",
+        "천잉쉰",
+        "쿤",
+        "호영"
+      ],
+      "primary": "전복밥",
+      "backup": "천잉쉰"
+    },
+    {
+      "dow": 4,
+      "hour": 19,
+      "available": [
+        "전복밥",
+        "천잉쉰",
+        "쿤",
+        "호영"
+      ],
+      "primary": "전복밥",
+      "backup": "천잉쉰"
+    },
+    {
+      "dow": 4,
+      "hour": 20,
+      "available": [
+        "전복밥",
+        "천잉쉰",
+        "쿤",
+        "호영"
+      ],
+      "primary": "천잉쉰",
+      "backup": "쿤"
+    },
+    {
+      "dow": 4,
+      "hour": 21,
+      "available": [
+        "전복밥",
+        "천잉쉰",
+        "쿤",
+        "호영"
+      ],
+      "primary": "천잉쉰",
+      "backup": "쿤"
+    },
+    {
+      "dow": 4,
+      "hour": 22,
+      "available": [
+        "전복밥",
+        "천잉쉰",
+        "쿤",
+        "호영"
+      ],
+      "primary": "천잉쉰",
+      "backup": "쿤"
+    },
+    {
+      "dow": 4,
+      "hour": 23,
+      "available": [
+        "게로링",
+        "전복밥",
+        "천잉쉰",
+        "쿤",
+        "호영"
+      ],
+      "primary": "게로링",
+      "backup": "쿤"
     },
     {
       "dow": 5,
       "hour": 0,
       "available": [
-        "가브리살",
+        "게로링",
         "전복밥",
         "천잉쉰",
+        "쿤",
         "호영"
       ],
-      "primary": "호영",
-      "backup": "전복밥"
+      "primary": "게로링",
+      "backup": "쿤"
     },
     {
       "dow": 5,
       "hour": 1,
       "available": [
-        "가브리살",
         "전복밥",
         "천잉쉰",
+        "쿤",
         "호영"
       ],
-      "primary": "호영",
-      "backup": "전복밥"
+      "primary": "쿤",
+      "backup": "호영"
     },
     {
       "dow": 5,
       "hour": 2,
       "available": [
-        "전복밥",
-        "천잉쉰"
+        "천잉쉰",
+        "호영"
       ],
-      "primary": "전복밥",
+      "primary": "호영",
       "backup": "천잉쉰"
     },
     {
@@ -1047,150 +1094,138 @@
       "dow": 5,
       "hour": 11,
       "available": [
-        "가브리살",
-        "게로링"
+        "호영"
       ],
-      "primary": "게로링",
-      "backup": "가브리살"
+      "primary": "호영",
+      "backup": null
     },
     {
       "dow": 5,
       "hour": 12,
       "available": [
-        "가브리살",
-        "게로링",
         "호영"
       ],
-      "primary": "게로링",
-      "backup": "호영"
+      "primary": "호영",
+      "backup": null
     },
     {
       "dow": 5,
       "hour": 13,
       "available": [
-        "가브리살",
-        "게로링",
+        "천잉쉰",
         "호영"
       ],
-      "primary": "게로링",
-      "backup": "호영"
+      "primary": "호영",
+      "backup": "천잉쉰"
     },
     {
       "dow": 5,
       "hour": 14,
       "available": [
-        "가브리살",
-        "게로링",
         "천잉쉰",
         "쿤",
         "호영"
       ],
-      "primary": "게로링",
-      "backup": "호영"
+      "primary": "쿤",
+      "backup": "천잉쉰"
     },
     {
       "dow": 5,
       "hour": 15,
       "available": [
-        "게로링",
         "전복밥",
         "천잉쉰",
         "쿤",
         "호영"
       ],
-      "primary": "게로링",
+      "primary": "쿤",
       "backup": "전복밥"
     },
     {
       "dow": 5,
       "hour": 16,
       "available": [
-        "게로링",
         "전복밥",
         "천잉쉰",
         "쿤",
         "호영"
       ],
-      "primary": "전복밥",
-      "backup": "호영"
+      "primary": "쿤",
+      "backup": "전복밥"
     },
     {
       "dow": 5,
       "hour": 17,
       "available": [
-        "게로링",
         "전복밥",
         "천잉쉰",
         "쿤",
         "호영"
       ],
-      "primary": "전복밥",
-      "backup": "호영"
+      "primary": "쿤",
+      "backup": "전복밥"
     },
     {
       "dow": 5,
       "hour": 18,
       "available": [
-        "게로링",
         "전복밥",
         "천잉쉰",
         "쿤",
         "호영"
       ],
       "primary": "전복밥",
-      "backup": "호영"
+      "backup": "천잉쉰"
     },
     {
       "dow": 5,
       "hour": 19,
       "available": [
-        "게로링",
         "전복밥",
         "천잉쉰",
         "쿤",
         "호영"
       ],
       "primary": "전복밥",
-      "backup": "호영"
+      "backup": "천잉쉰"
     },
     {
       "dow": 5,
       "hour": 20,
       "available": [
-        "게로링",
         "전복밥",
         "천잉쉰",
         "쿤",
         "호영"
       ],
-      "primary": "호영",
-      "backup": "쿤"
+      "primary": "전복밥",
+      "backup": "천잉쉰"
     },
     {
       "dow": 5,
       "hour": 21,
       "available": [
-        "가브리살",
         "전복밥",
         "천잉쉰",
         "쿤",
         "호영"
       ],
-      "primary": "호영",
-      "backup": "가브리살"
+      "primary": "천잉쉰",
+      "backup": "호영"
     },
     {
       "dow": 5,
       "hour": 22,
       "available": [
         "가브리살",
+        "게로링",
         "전복밥",
         "천잉쉰",
         "쿤",
         "호영"
       ],
-      "primary": "호영",
-      "backup": "가브리살"
+      "primary": "가브리살",
+      "backup": "게로링"
     },
     {
       "dow": 5,
@@ -1200,50 +1235,50 @@
         "게로링",
         "전복밥",
         "천잉쉰",
+        "쿤",
         "호영"
       ],
-      "primary": "호영",
-      "backup": "가브리살"
+      "primary": "가브리살",
+      "backup": "게로링"
     },
     {
       "dow": 6,
       "hour": 0,
       "available": [
         "가브리살",
-        "게로링",
         "전복밥",
         "천잉쉰",
+        "쿤",
         "호영"
       ],
       "primary": "가브리살",
-      "backup": "게로링"
-    },
-    {
-      "dow": 6,
-      "hour": 1,
-      "available": [
-        "가브리살",
-        "게로링",
-        "전복밥",
-        "천잉쉰",
-        "호영"
-      ],
-      "primary": "가브리살",
-      "backup": "게로링"
-    },
-    {
-      "dow": 6,
-      "hour": 2,
-      "available": [
-        "게로링",
-        "전복밥",
-        "천잉쉰"
-      ],
-      "primary": "게로링",
       "backup": "천잉쉰"
     },
     {
       "dow": 6,
+      "hour": 1,
+      "available": [
+        "가브리살",
+        "전복밥",
+        "천잉쉰",
+        "쿤",
+        "호영"
+      ],
+      "primary": "가브리살",
+      "backup": "천잉쉰"
+    },
+    {
+      "dow": 6,
+      "hour": 2,
+      "available": [
+        "천잉쉰",
+        "호영"
+      ],
+      "primary": "천잉쉰",
+      "backup": "호영"
+    },
+    {
+      "dow": 6,
       "hour": 3,
       "available": [],
       "primary": null,
@@ -1302,193 +1337,177 @@
       "dow": 6,
       "hour": 11,
       "available": [
-        "게로링"
+        "가브리살",
+        "호영"
       ],
-      "primary": "게로링",
-      "backup": null
+      "primary": "가브리살",
+      "backup": "호영"
     },
     {
       "dow": 6,
       "hour": 12,
       "available": [
+        "가브리살",
         "게로링",
-        "김왁수",
         "호영"
       ],
-      "primary": "김왁수",
-      "backup": "게로링"
+      "primary": "게로링",
+      "backup": "호영"
     },
     {
       "dow": 6,
       "hour": 13,
       "available": [
+        "가브리살",
         "게로링",
-        "김왁수",
         "호영"
       ],
-      "primary": "김왁수",
-      "backup": "게로링"
+      "primary": "게로링",
+      "backup": "호영"
     },
     {
       "dow": 6,
       "hour": 14,
       "available": [
         "게로링",
-        "김왁수",
-        "천잉쉰",
         "쿤",
         "호영"
       ],
-      "primary": "김왁수",
-      "backup": "쿤"
+      "primary": "게로링",
+      "backup": "호영"
     },
     {
       "dow": 6,
       "hour": 15,
       "available": [
-        "가브리살",
-        "게로링",
-        "김왁수",
         "전복밥",
-        "천잉쉰",
         "쿤",
         "호영"
       ],
-      "primary": "김왁수",
-      "backup": "쿤"
+      "primary": "호영",
+      "backup": "전복밥"
     },
     {
       "dow": 6,
       "hour": 16,
       "available": [
-        "가브리살",
-        "게로링",
-        "김왁수",
         "전복밥",
-        "천잉쉰",
         "쿤",
         "호영"
       ],
-      "primary": "김왁수",
-      "backup": "쿤"
+      "primary": "호영",
+      "backup": "전복밥"
     },
     {
       "dow": 6,
       "hour": 17,
       "available": [
-        "가브리살",
-        "게로링",
         "전복밥",
         "쿤",
         "호영"
       ],
-      "primary": "쿤",
-      "backup": "가브리살"
+      "primary": "호영",
+      "backup": "전복밥"
     },
     {
       "dow": 6,
       "hour": 18,
       "available": [
-        "가브리살",
-        "게로링",
         "전복밥",
         "쿤",
         "호영"
       ],
-      "primary": "쿤",
-      "backup": "가브리살"
+      "primary": "호영",
+      "backup": "전복밥"
     },
     {
       "dow": 6,
       "hour": 19,
       "available": [
-        "가브리살",
-        "게로링",
         "전복밥",
         "쿤",
         "호영"
       ],
-      "primary": "쿤",
-      "backup": "가브리살"
+      "primary": "전복밥",
+      "backup": "쿤"
     },
     {
       "dow": 6,
       "hour": 20,
       "available": [
-        "가브리살",
         "전복밥",
         "쿤",
         "호영"
       ],
-      "primary": "쿤",
-      "backup": "가브리살"
+      "primary": "전복밥",
+      "backup": "쿤"
     },
     {
       "dow": 6,
       "hour": 21,
       "available": [
-        "가브리살",
         "전복밥",
         "쿤",
         "호영"
       ],
-      "primary": "쿤",
-      "backup": "가브리살"
+      "primary": "전복밥",
+      "backup": "쿤"
     },
     {
       "dow": 6,
       "hour": 22,
       "available": [
-        "가브리살",
         "전복밥",
         "쿤",
         "호영"
       ],
-      "primary": "가브리살",
+      "primary": "쿤",
       "backup": "전복밥"
     },
     {
       "dow": 6,
       "hour": 23,
       "available": [
-        "가브리살",
-        "게로링",
         "전복밥",
+        "쿤",
         "호영"
       ],
-      "primary": "가브리살",
+      "primary": "쿤",
       "backup": "전복밥"
     },
     {
       "dow": 7,
       "hour": 0,
       "available": [
-        "게로링",
         "전복밥",
+        "천잉쉰",
+        "쿤",
         "호영"
       ],
-      "primary": "전복밥",
-      "backup": "게로링"
+      "primary": "천잉쉰",
+      "backup": "쿤"
     },
     {
       "dow": 7,
       "hour": 1,
       "available": [
-        "게로링",
         "전복밥",
+        "천잉쉰",
+        "쿤",
         "호영"
       ],
-      "primary": "전복밥",
-      "backup": "게로링"
+      "primary": "천잉쉰",
+      "backup": "쿤"
     },
     {
       "dow": 7,
       "hour": 2,
       "available": [
-        "전복밥"
+        "천잉쉰",
+        "호영"
       ],
-      "primary": "전복밥",
-      "backup": null
+      "primary": "천잉쉰",
+      "backup": "호영"
     },
     {
       "dow": 7,
@@ -1550,122 +1569,63 @@
       "dow": 7,
       "hour": 11,
       "available": [
-        "게로링"
+        "가브리살",
+        "호영"
       ],
-      "primary": "게로링",
-      "backup": null
+      "primary": "가브리살",
+      "backup": "호영"
     },
     {
       "dow": 7,
       "hour": 12,
       "available": [
-        "게로링",
+        "가브리살",
         "호영"
       ],
-      "primary": "게로링",
+      "primary": "가브리살",
       "backup": "호영"
     },
     {
       "dow": 7,
       "hour": 13,
       "available": [
-        "게로링",
+        "가브리살",
+        "천잉쉰",
         "호영"
       ],
-      "primary": "게로링",
-      "backup": "호영"
+      "primary": "가브리살",
+      "backup": "천잉쉰"
     },
     {
       "dow": 7,
       "hour": 14,
       "available": [
-        "게로링",
+        "가브리살",
         "천잉쉰",
         "쿤",
         "호영"
       ],
-      "primary": "천잉쉰",
-      "backup": "호영"
+      "primary": "가브리살",
+      "backup": "천잉쉰"
     },
     {
       "dow": 7,
       "hour": 15,
       "available": [
+        "가브리살",
         "전복밥",
         "천잉쉰",
         "쿤",
         "호영"
       ],
-      "primary": "천잉쉰",
-      "backup": "호영"
+      "primary": "가브리살",
+      "backup": "천잉쉰"
     },
     {
       "dow": 7,
       "hour": 16,
       "available": [
-        "전복밥",
-        "천잉쉰",
-        "쿤",
-        "호영"
-      ],
-      "primary": "천잉쉰",
-      "backup": "호영"
-    },
-    {
-      "dow": 7,
-      "hour": 17,
-      "available": [
-        "전복밥",
-        "천잉쉰",
-        "쿤",
-        "호영"
-      ],
-      "primary": "천잉쉰",
-      "backup": "호영"
-    },
-    {
-      "dow": 7,
-      "hour": 18,
-      "available": [
-        "게로링",
-        "전복밥",
-        "천잉쉰",
-        "쿤",
-        "호영"
-      ],
-      "primary": "천잉쉰",
-      "backup": "호영"
-    },
-    {
-      "dow": 7,
-      "hour": 19,
-      "available": [
-        "게로링",
-        "전복밥",
-        "천잉쉰",
-        "쿤",
-        "호영"
-      ],
-      "primary": "호영",
-      "backup": "전복밥"
-    },
-    {
-      "dow": 7,
-      "hour": 20,
-      "available": [
-        "게로링",
-        "전복밥",
-        "천잉쉰",
-        "쿤",
-        "호영"
-      ],
-      "primary": "호영",
-      "backup": "전복밥"
-    },
-    {
-      "dow": 7,
-      "hour": 21,
-      "available": [
+        "가브리살",
         "게로링",
         "김왁수",
         "전복밥",
@@ -1674,7 +1634,80 @@
         "호영"
       ],
       "primary": "김왁수",
-      "backup": "전복밥"
+      "backup": "게로링"
+    },
+    {
+      "dow": 7,
+      "hour": 17,
+      "available": [
+        "가브리살",
+        "게로링",
+        "김왁수",
+        "전복밥",
+        "천잉쉰",
+        "쿤",
+        "호영"
+      ],
+      "primary": "김왁수",
+      "backup": "게로링"
+    },
+    {
+      "dow": 7,
+      "hour": 18,
+      "available": [
+        "가브리살",
+        "게로링",
+        "김왁수",
+        "전복밥",
+        "천잉쉰",
+        "쿤",
+        "호영"
+      ],
+      "primary": "김왁수",
+      "backup": "게로링"
+    },
+    {
+      "dow": 7,
+      "hour": 19,
+      "available": [
+        "가브리살",
+        "게로링",
+        "김왁수",
+        "전복밥",
+        "천잉쉰",
+        "쿤",
+        "호영"
+      ],
+      "primary": "김왁수",
+      "backup": "게로링"
+    },
+    {
+      "dow": 7,
+      "hour": 20,
+      "available": [
+        "가브리살",
+        "김왁수",
+        "전복밥",
+        "천잉쉰",
+        "쿤",
+        "호영"
+      ],
+      "primary": "김왁수",
+      "backup": "천잉쉰"
+    },
+    {
+      "dow": 7,
+      "hour": 21,
+      "available": [
+        "가브리살",
+        "김왁수",
+        "전복밥",
+        "천잉쉰",
+        "쿤",
+        "호영"
+      ],
+      "primary": "김왁수",
+      "backup": "천잉쉰"
     },
     {
       "dow": 7,
@@ -1688,7 +1721,7 @@
         "호영"
       ],
       "primary": "김왁수",
-      "backup": "가브리살"
+      "backup": "천잉쉰"
     },
     {
       "dow": 7,
@@ -1698,51 +1731,77 @@
         "김왁수",
         "전복밥",
         "천잉쉰",
+        "쿤",
         "호영"
       ],
       "primary": "김왁수",
-      "backup": "가브리살"
+      "backup": "천잉쉰"
     }
   ],
   "load": {
-    "가브리살": 15,
-    "게로링": 17,
+    "가브리살": 19,
+    "게로링": 12,
     "김왁수": 15,
-    "전복밥": 16,
-    "천잉쉰": 17,
+    "전복밥": 17,
+    "천잉쉰": 16,
     "쿤": 16,
-    "호영": 16
+    "호영": 17
   },
-  "submitted": [
-    "가브리살",
-    "게로링",
-    "김왁수",
-    "전복밥",
-    "천잉쉰",
-    "쿤",
-    "호영"
-  ],
+  "submitted": [],
   "meeting": {
-    "status": "set",
-    "dow": 7,
-    "start": 22,
-    "attend": [
-      "게로링",
-      "김왁수",
-      "전복밥",
-      "천잉쉰"
+    "status": "candidates",
+    "candidates": [
+      {
+        "dow": 2,
+        "start": 20,
+        "attend": [
+          "가브리살",
+          "게로링",
+          "김왁수",
+          "전복밥",
+          "천잉쉰",
+          "쿤"
+        ],
+        "missing": [
+          "호영"
+        ]
+      },
+      {
+        "dow": 7,
+        "start": 18,
+        "attend": [
+          "가브리살",
+          "게로링",
+          "김왁수",
+          "전복밥",
+          "쿤",
+          "호영"
+        ],
+        "missing": [
+          "천잉쉰"
+        ]
+      },
+      {
+        "dow": 7,
+        "start": 20,
+        "attend": [
+          "가브리살",
+          "게로링",
+          "김왁수",
+          "전복밥",
+          "쿤",
+          "호영"
+        ],
+        "missing": [
+          "천잉쉰"
+        ]
+      }
     ],
-    "missing": [
-      "가브리살"
-    ],
-    "unregistered": [
-      "쿤",
-      "호영"
-    ]
+    "unregistered": []
   },
   "next": {
-    "week_start": "2026-12-28",
-    "input_week": "2027-01-04",
+    "week_start": "2027-01-04",
+    "input_week": "2027-01-11",
     "slots": [
       {
         "dow": 1,
@@ -3490,54 +3549,16 @@
     "submitted": [],
     "meeting": {
       "status": "candidates",
-      "candidates": [
-        {
-          "dow": 2,
-          "start": 20,
-          "attend": [
-            "가브리살",
-            "게로링",
-            "김왁수",
-            "전복밥",
-            "천잉쉰",
-            "쿤"
-          ],
-          "missing": [
-            "호영"
-          ]
-        },
-        {
-          "dow": 7,
-          "start": 18,
-          "attend": [
-            "가브리살",
-            "게로링",
-            "김왁수",
-            "전복밥",
-            "쿤",
-            "호영"
-          ],
-          "missing": [
-            "천잉쉰"
-          ]
-        },
-        {
-          "dow": 7,
-          "start": 20,
-          "attend": [
-            "가브리살",
-            "게로링",
-            "김왁수",
-            "전복밥",
-            "쿤",
-            "호영"
-          ],
-          "missing": [
-            "천잉쉰"
-          ]
-        }
-      ],
-      "unregistered": []
+      "candidates": [],
+      "unregistered": [
+        "가브리살",
+        "게로링",
+        "김왁수",
+        "전복밥",
+        "천잉쉰",
+        "쿤",
+        "호영"
+      ]
     }
   }
 }
