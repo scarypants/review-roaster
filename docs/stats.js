@@ -1,8 +1,8 @@
 // 역할: 관리자 통계 화면. 최근 8주 입력을 읽어 제출 현황, 사람별 시간, 시간대별 인원, 주별 추이를 보여 준다
-import { showAdminLinks, publishNow, supabase, session, signIn, signOut, whoami, allMembers, availabilitySince, submissionsSince, errorText } from './lib/db.js';
+import { showAdminLinks, publishNow, supabase, session, signIn, signOut, whoami, allMembers, availabilitySince, submissionsSince, meetingRows, errorText } from './lib/db.js';
 import { inputWeek, addDays, fmtDay, closeLabel } from './lib/time.js';
 import { weekStats } from './lib/stats.js';
-import { renderGrid } from './lib/grid.js';
+import { renderGrid, DAYS } from './lib/grid.js';
 
 const $ = (id) => document.getElementById(id);
 const status = (t) => { $('status').textContent = t; };
@@ -21,18 +21,47 @@ function drawSubmitted(week, s) {
 function drawWeek(week, s) {
   const total = Object.values(s.hours).reduce((a, b) => a + b, 0);
   $('week-summary').textContent = `${fmtDay(week)} 주. 가능 시간 합계 ${total}시간, 9~24시 공백 ${s.gapHours}시간, 제출 ${s.submitted.length}명.`;
-  const rows = Object.entries(s.hours).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ko'));
+  drawBars('hours', s.hours);
+  drawHeat('heat', s.heat);
+}
+
+function drawBars(id, hours) {
+  const rows = Object.entries(hours).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ko'));
   const max = Math.max(1, ...rows.map(([, h]) => h));
-  $('hours').replaceChildren(...rows.map(([n, h]) => {
+  $(id).replaceChildren(...rows.map(([n, h]) => {
     const li = el('li');
     const bar = el('span', '', 'bar'); bar.style.width = `${(h / max) * 100}%`;
     li.append(el('span', n), bar, el('span', `${h}시간`));
     return li;
   }));
-  renderGrid($('heat'), {
+}
+
+function drawHeat(id, heat, opts = {}) {
+  renderGrid($(id), {
+    ...opts,
     cell: (dow, hour) => {
-      const n = s.heat[`${dow}-${hour}`] ?? 0;
+      const n = heat[`${dow}-${hour}`] ?? 0;
       return { text: n ? `${n}명` : '', cls: n === 0 ? 'gap' : n === 1 ? 'one' : 'two', label: `${n}명 가능` };
+    },
+  });
+}
+
+// 고른 주의 회의 가능 시간. 리뷰와 같은 계산(weekStats)을 쓰고, 안 낸 사람은 미등록이다
+async function drawMeetingStats(week, members) {
+  const { cells, subs } = await meetingRows(week);
+  if ($('week').value !== week) return; // 그사이 다른 주를 골랐다
+  const nickOf = new Map(members.map((m) => [m.id, m.nickname]));
+  const named = cells.filter((c) => nickOf.has(c.member_id)).map((c) => ({ nick: nickOf.get(c.member_id), dow: c.dow, hour: c.hour }));
+  const st = weekStats({ nicks: [...nickOf.values()], cells: named,
+    subs: subs.filter((x) => nickOf.has(x.member_id)).map((x) => ({ nick: nickOf.get(x.member_id), at: x.submitted_at })) });
+  $('meet-summary').textContent = `${fmtDay(week)} 주. 제출 ${st.submitted.length}명.${st.missing.length ? ` 미등록: ${st.missing.join(', ')}` : ''}`;
+  drawBars('meet-hours', st.hours);
+  $('meet-detail').textContent = '';
+  drawHeat('meet-heat', st.heat, {
+    from: 9,
+    onPick: (dow, hour) => {
+      const who = named.filter((c) => c.dow === dow && c.hour === hour).map((c) => c.nick);
+      $('meet-detail').textContent = `${DAYS[dow - 1]}요일 ${hour}시: ${who.join(', ') || '없음'}`;
     },
   });
 }
@@ -109,8 +138,13 @@ async function main() {
   drawSubmitted(iw, statsOf(iw));
   const select = $('week');
   select.replaceChildren(...[...weeks].reverse().map((w) => new Option(`${fmtDay(w)} 주${w === iw ? ' (입력 중)' : ''}`, w)));
-  select.onchange = () => drawWeek(select.value, statsOf(select.value));
-  drawWeek(iw, statsOf(iw));
+  const showWeek = () => {
+    drawWeek(select.value, statsOf(select.value));
+    drawMeetingStats(select.value, active).catch((e) => status(errorText(e)));
+  };
+  select.onchange = showWeek;
+  select.value = iw;
+  showWeek();
   drawTrend(weeks, statsOf, nicks);
 }
 main().catch((e) => status(errorText(e)));

@@ -74,7 +74,7 @@ export async function meetingPlan(week) {
 export async function meetingRows(week) {
   const [cells, subs] = await Promise.all([
     supabase.from('meeting_availability').select('member_id,dow,hour').eq('week', week).then(must),
-    supabase.from('meeting_submissions').select('member_id').eq('week', week).then(must),
+    supabase.from('meeting_submissions').select('member_id,submitted_at').eq('week', week).then(must),
   ]);
   return { cells, subs };
 }

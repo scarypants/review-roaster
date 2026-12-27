@@ -2,7 +2,8 @@
 import { showAdminLinks, supabase, session, signIn, signOut, whoami, allMembers, meetingRows, meetingPlan, setMeeting, publishAfterSave, errorText } from './lib/db.js';
 import { publishedWeek, addDays, fmtDay } from './lib/time.js';
 import { meetingOf, startText } from './lib/meeting.js';
-import { DAYS } from './lib/grid.js';
+import { renderGrid, DAYS } from './lib/grid.js';
+import { weekStats } from './lib/stats.js';
 
 const $ = (id) => document.getElementById(id);
 const status = (t) => { $('status').textContent = t; };
@@ -31,6 +32,27 @@ async function show() {
     return li;
   }) : [Object.assign(document.createElement('li'), { textContent: '후보 없음 (회의 시간을 낸 사람이 없거나 가능하다고 한 시간이 없습니다)' })]));
   $('unregistered').textContent = m.unregistered.length ? `미등록: ${m.unregistered.join(', ')}` : '모두 등록했습니다.';
+  drawAll(input);
+}
+
+// 후보 3개 말고 9~24시 전체를 인원수로 보여 주고, 칸을 누르면 되는 사람·안 되는 사람과 확정 버튼이 나온다
+function drawAll(input) {
+  $('slot').hidden = true;
+  const { heat } = weekStats({ nicks: input.members, cells: input.cells, subs: [] });
+  renderGrid($('all'), {
+    from: 9,
+    cell: (dow, hour) => {
+      const n = heat[`${dow}-${hour}`] ?? 0;
+      return { text: n ? `${n}명` : '', cls: n === 0 ? 'gap' : n === 1 ? 'one' : 'two', label: `${n}명 가능` };
+    },
+    onPick: (dow, hour) => {
+      const s = meetingOf({ ...input, plan: { status: 'set', dow, start_hour: hour } });
+      const text = document.createElement('p');
+      text.textContent = `${hours(dow, hour)}. 가능: ${s.attend.join(', ') || '없음'}. 안 됨: ${s.missing.join(', ') || '없음'}.`;
+      $('slot').replaceChildren(text, authButton('이 시간으로 확정', 'primary', () => decide('set', dow, hour, `${hours(dow, hour)}로 확정했습니다.`)));
+      $('slot').hidden = false;
+    },
+  });
 }
 
 async function decide(kind, dow, start, done) {

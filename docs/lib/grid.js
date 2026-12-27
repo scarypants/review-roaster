@@ -2,7 +2,8 @@
 export const DAYS = ['월', '화', '수', '목', '금', '토', '일'];
 
 // cell(dow, hour) → { text, cls, label }. onPick(dow, hour, button, event)는 칸을 누를 때
-export function renderGrid(host, { cell, onPick }) {
+// from: 이 시부터 그린다(회의 표는 9시부터)
+export function renderGrid(host, { cell, onPick, from = 0 }) {
   const table = document.createElement('table');
   table.className = 'grid';
   const head = table.createTHead().insertRow();
@@ -10,7 +11,7 @@ export function renderGrid(host, { cell, onPick }) {
   for (const d of DAYS) { const th = document.createElement('th'); th.scope = 'col'; th.textContent = d; head.appendChild(th); }
 
   const body = table.createTBody();
-  for (let hour = 0; hour < 24; hour++) {
+  for (let hour = from; hour < 24; hour++) {
     const row = body.insertRow();
     const th = document.createElement('th'); th.scope = 'row';
     th.textContent = `${String(hour).padStart(2, '0')}시`;
